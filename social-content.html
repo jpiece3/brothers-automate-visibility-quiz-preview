@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Content Calendar | Brothers Automate Marketing Visibility Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #F8FAFC;
+            color: #1E293B;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #2563EB; text-decoration: none; font-size: 14px; font-weight: 500; padding: 20px 0;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .back-link svg { width: 16px; height: 16px; }
+        .page-header {
+            background: linear-gradient(135deg, #1E3A5F 0%, #0F2440 100%);
+            color: #FFFFFF; padding: 48px 24px; margin-bottom: 40px;
+            position: relative; overflow: hidden;
+        }
+        .page-header::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(90deg, rgba(37,99,235,0.03) 0px, rgba(37,99,235,0.03) 1px, transparent 1px, transparent 60px),
+            repeating-linear-gradient(0deg, rgba(37,99,235,0.03) 0px, rgba(37,99,235,0.03) 1px, transparent 1px, transparent 60px);
+            pointer-events: none;
+        }
+        .page-header .container { position: relative; }
+        .page-badge {
+            display: inline-block; background: rgba(249,115,22,0.15); color: #F97316;
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px;
+            padding: 5px 12px; border-radius: 4px; margin-bottom: 16px;
+            border: 1px solid rgba(249,115,22,0.3);
+        }
+        .page-header h1 { font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+        .page-header p { color: rgba(255,255,255,0.7); font-size: 16px; }
+
+        .section { margin-bottom: 48px; }
+        .section-label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.5px; color: #F97316; margin-bottom: 8px;
+        }
+        .section h2 { font-size: 22px; font-weight: 700; color: #1E3A5F; margin-bottom: 16px; }
+        .section h3 { font-size: 17px; font-weight: 600; color: #1E3A5F; margin-bottom: 12px; margin-top: 28px; }
+        .section p { font-size: 15px; color: #1E293B; line-height: 1.7; }
+
+        /* Pillar cards */
+        .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 32px; }
+        .pillar-card {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 4px;
+            padding: 16px; text-align: center;
+        }
+        .pillar-card .pillar-icon {
+            width: 36px; height: 36px; border-radius: 4px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 10px; font-size: 18px;
+        }
+        .pillar-edu { background: #EFF6FF; }
+        .pillar-proof { background: #F0FDF4; }
+        .pillar-bts { background: #FAF5FF; }
+        .pillar-cta { background: #FFF7ED; }
+        .pillar-card h4 { font-size: 13px; font-weight: 600; color: #1E3A5F; margin-bottom: 4px; }
+        .pillar-card p { font-size: 12px; color: #64748B; line-height: 1.4; }
+
+        /* Platform header */
+        .platform-header {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: #1E3A5F; border-radius: 4px 4px 0 0;
+            color: #FFFFFF;
+        }
+        .platform-header h3 {
+            font-size: 15px; font-weight: 600; color: #FFFFFF; margin: 0;
+        }
+        .platform-header .count {
+            margin-left: auto; font-size: 12px; font-weight: 500;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Post cards */
+        .post-list {
+            border: 1px solid #E2E8F0; border-top: none; border-radius: 0 0 4px 4px;
+            margin-bottom: 24px; overflow: hidden;
+        }
+        .post-card {
+            background: #FFFFFF; padding: 20px 24px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .post-card:last-child { border-bottom: none; }
+        .post-meta {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+        }
+        .post-week {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.8px; color: #FFFFFF; background: #2563EB;
+            padding: 3px 8px; border-radius: 3px;
+        }
+        .post-format {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.6px; padding: 3px 8px; border-radius: 3px;
+        }
+        .fmt-text { background: #F0F4FF; color: #2563EB; }
+        .fmt-carousel { background: #FAF5FF; color: #9333EA; }
+        .fmt-reel { background: #FFF7ED; color: #EA580C; }
+        .fmt-thread { background: #F0FDF4; color: #16A34A; }
+        .fmt-story { background: #FEF3C7; color: #B45309; }
+        .fmt-poll { background: #FFF1F2; color: #E11D48; }
+        .fmt-share { background: #ECFDF5; color: #059669; }
+        .post-pillar {
+            font-size: 11px; font-weight: 500; color: #64748B;
+            margin-left: auto;
+        }
+        .post-caption {
+            font-size: 14px; color: #1E293B; line-height: 1.6;
+            margin-bottom: 10px; white-space: pre-line;
+        }
+        .post-cta {
+            font-size: 13px; font-weight: 600; color: #2563EB;
+            margin-bottom: 8px;
+        }
+        .post-hashtags {
+            font-size: 12px; color: #94A3B8; line-height: 1.4;
+        }
+
+        .divider { height: 1px; background: #E2E8F0; margin: 32px 0; }
+
+        .footer {
+            background: #1E3A5F; color: rgba(255,255,255,0.7);
+            text-align: center; padding: 32px 24px; margin-top: 48px;
+        }
+        .footer-brand { font-size: 15px; font-weight: 600; color: #FFFFFF; }
+        .footer-tagline { font-size: 13px; color: #F97316; font-weight: 500; margin-top: 2px; }
+
+        @media (max-width: 640px) {
+            .page-header { padding: 36px 20px; }
+            .page-header h1 { font-size: 24px; }
+            .pillar-grid { grid-template-columns: repeat(2, 1fr); }
+            .post-meta { gap: 6px; }
+            .post-pillar { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-header">
+    <div class="container">
+        <a href="index.html" class="back-link" style="color: rgba(255,255,255,0.6);">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12L6 8l4-4"/></svg>
+            Back to Preview Hub
+        </a>
+        <div class="page-badge">Growth</div>
+        <h1>30-Day Social Content Calendar</h1>
+        <p>Platform-specific content plan across LinkedIn, Instagram, Twitter/X, and Facebook.</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Content Pillars -->
+    <div class="section">
+        <div class="section-label">Strategy</div>
+        <h2>Content Pillars</h2>
+        <p style="margin-bottom: 16px;">Every post maps to one of 4 pillars. The mix ensures you educate, build trust, show personality, and drive action throughout the month.</p>
+
+        <div class="pillar-grid">
+            <div class="pillar-card">
+                <div class="pillar-icon pillar-edu">E</div>
+                <h4>Education</h4>
+                <p>Stats, frameworks, tips. Position as experts.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon pillar-proof">P</div>
+                <h4>Social Proof</h4>
+                <p>Results, case studies, testimonials.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon pillar-bts">B</div>
+                <h4>Behind-the-Scenes</h4>
+                <p>Process, origin story, personality.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon pillar-cta">C</div>
+                <h4>Direct CTA</h4>
+                <p>Quiz link, free offer, take action.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- LINKEDIN -->
+    <div class="section">
+        <div class="section-label">Professional Network</div>
+        <h2>LinkedIn (8 Posts)</h2>
+        <p style="margin-bottom: 20px;">Data-driven insights, case studies, and industry stats. Professional tone with an operator's edge. Best for reaching B2B decision-makers.</p>
+
+        <div class="platform-header">
+            <h3>LinkedIn</h3>
+            <span class="count">8 posts / 30 days</span>
+        </div>
+        <div class="post-list">
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 1</span>
+                    <span class="post-format fmt-text">Text Post</span>
+                    <span class="post-pillar">Education</span>
+                </div>
+                <div class="post-caption">78% of businesses lose potential customers because they can't track where leads come from. (Salesforce 2026)
+
+But here's the part nobody talks about:
+
+Half-tracked marketing is worse than no tracking. Why? Because partial data creates confident wrong decisions.
+
+You cut the channel that "wasn't performing" -- but it was actually the first touchpoint for 60% of your best clients.
+
+The average B2B buyer touches 5-7 marketing touchpoints before buying. If you're giving all the credit to the last click, you're flying blind on the other 4-6.
+
+3 things you can do this week:
+1. Add UTM parameters to your top 3 traffic sources
+2. Add "How did you hear about us?" to your intake form
+3. Track new leads + source in a simple spreadsheet
+
+Small changes. Massive visibility.</div>
+                <div class="post-cta">CTA: Take the free 2-minute marketing visibility audit (link in comments)</div>
+                <div class="post-hashtags">#MarketingVisibility #MarketingAnalytics #SmallBusinessGrowth #MarketingROI</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 1</span>
+                    <span class="post-format fmt-text">Text Post</span>
+                    <span class="post-pillar">Behind-the-Scenes</span>
+                </div>
+                <div class="post-caption">We ran a food truck for 4.5 years.
+
+We tracked every ingredient cost, every transaction, every peak hour. If we couldn't measure it, we couldn't improve it.
+
+Then we started helping other businesses with their marketing.
+
+And we were stunned.
+
+Most spend thousands per month on marketing and can't tell you which channel actually brings in revenue.
+
+That's not a marketing problem. It's a visibility problem.
+
+So we built something to fix it: a free 2-minute marketing visibility audit that scores your tracking across 5 dimensions.
+
+500+ businesses have taken it. The average score? 42/100.
+
+Built by operators, for operators.</div>
+                <div class="post-cta">CTA: Link to quiz in comments</div>
+                <div class="post-hashtags">#Entrepreneurship #FounderStory #MarketingAutomation #BrothersAutomate</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 2</span>
+                    <span class="post-format fmt-carousel">Carousel</span>
+                    <span class="post-pillar">Education</span>
+                </div>
+                <div class="post-caption">5 Marketing Metrics Every Business Should Track (But Most Don't)
+
+Slide 1: Cost per lead by channel (not just total spend)
+Slide 2: Lead-to-close rate per source
+Slide 3: Average follow-up response time
+Slide 4: Revenue attribution per campaign
+Slide 5: Customer acquisition cost (including your time)
+
+Most businesses track vanity metrics. These are the ones that actually move the needle.</div>
+                <div class="post-cta">CTA: Take the free marketing visibility audit to see your scores across all 5 dimensions</div>
+                <div class="post-hashtags">#MarketingMetrics #DataDriven #BusinessGrowth #MarketingDashboard</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 2</span>
+                    <span class="post-format fmt-text">Text Post</span>
+                    <span class="post-pillar">Social Proof</span>
+                </div>
+                <div class="post-caption">A consultant came to us spending on 3 marketing channels: Facebook ads, Instagram content, and email.
+
+She "felt like" Facebook was her best channel. Most engagement, most likes.
+
+When we set up proper attribution:
+-- Email was generating 4x the revenue of Facebook per dollar spent
+-- Instagram was the first touchpoint for 60% of her best clients
+-- Facebook was the most expensive channel with the lowest close rate
+
+Within 30 days of reallocating budget based on actual data, her cost per acquisition dropped 35%.
+
+She didn't spend more money. She just stopped guessing where to spend it.
+
+That's what visibility does.</div>
+                <div class="post-cta">CTA: See where your marketing stands. Free 2-minute audit in comments.</div>
+                <div class="post-hashtags">#CaseStudy #MarketingROI #SmallBusiness #Attribution</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 3</span>
+                    <span class="post-format fmt-text">Text Post</span>
+                    <span class="post-pillar">Education</span>
+                </div>
+                <div class="post-caption">3 marketing tracking myths I hear constantly:
+
+Myth 1: "Google Analytics tells me everything I need."
+Reality: It tells you what happens on your website. It tells you almost nothing about what happens after someone becomes a lead.
+
+Myth 2: "I'll set up tracking once I'm bigger."
+Reality: Every month without attribution is a month of blind spending you can never recover.
+
+Myth 3: "Attribution is too complicated for small business."
+Reality: UTM strategy + CRM source tracking gives you 80% of the picture. 15-minute setup.
+
+Which one have you told yourself?</div>
+                <div class="post-cta">CTA: Score your marketing tracking in 2 minutes (link in comments)</div>
+                <div class="post-hashtags">#MarketingMyths #MarketingAttribution #SmallBusinessTips #MarketingAutomation</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 3</span>
+                    <span class="post-format fmt-poll">Poll</span>
+                    <span class="post-pillar">Direct CTA</span>
+                </div>
+                <div class="post-caption">When a deal closes, can you trace it back to the exact marketing touchpoint that started it?
+
+-- Completely. Full multi-touch attribution.
+-- Mostly. I know the channel.
+-- Sometimes. If I remember to ask.
+-- Not at all.
+
+This is one of the 7 questions in our free marketing visibility audit. Most people are surprised by their score.</div>
+                <div class="post-cta">CTA: Take the full 2-minute audit and get your score, radar chart, and 3 action tips</div>
+                <div class="post-hashtags">#MarketingVisibility #Poll #RevenueAttribution #MarketingAudit</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 4</span>
+                    <span class="post-format fmt-text">Text Post</span>
+                    <span class="post-pillar">Education</span>
+                </div>
+                <div class="post-caption">The hidden cost of manual marketing reports:
+
+5-10 hours/month pulling data from multiple tools into spreadsheets.
+
+At a $150/hour effective rate, that's $9,000-$18,000/year.
+
+But it's not just the time.
+
+It's the delayed decisions. Waiting for monthly reports instead of having real-time data means you're always optimizing last month's performance.
+
+By the time you see a problem, it's been bleeding for 30 days.
+
+Automated dashboards: one-time setup, permanent time savings, real-time decisions.</div>
+                <div class="post-cta">CTA: See how your reporting efficiency scores in our free audit</div>
+                <div class="post-hashtags">#MarketingDashboard #TimeManagement #Automation #BusinessEfficiency</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 4</span>
+                    <span class="post-format fmt-text">Text Post</span>
+                    <span class="post-pillar">Direct CTA</span>
+                </div>
+                <div class="post-caption">We've been running this marketing visibility audit for a while now. Here's what 500+ results tell us:
+
+-- Average score: 42/100
+-- Most common gap: Revenue attribution (can't trace deals back to marketing)
+-- Biggest surprise: Business owners with "good" tracking still miss 40-60% of their lead journey
+-- Fastest win: Adding UTM parameters (takes 2 minutes, transforms visibility)
+
+Your score is probably lower than you think.
+
+7 questions. 2 minutes. Completely free.
+
+You get a radar chart, benchmarks, and 3 tips matched to your situation.</div>
+                <div class="post-cta">CTA: Take the free marketing visibility audit (link in first comment)</div>
+                <div class="post-hashtags">#FreeAudit #MarketingVisibility #SmallBusiness #MarketingTips</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- INSTAGRAM -->
+    <div class="section">
+        <div class="section-label">Visual Platform</div>
+        <h2>Instagram (8 Posts)</h2>
+        <p style="margin-bottom: 20px;">Carousel and Reels focus. Visual stats, behind-the-scenes content, and quiz teasers. More casual, personality-forward tone.</p>
+
+        <div class="platform-header">
+            <h3>Instagram</h3>
+            <span class="count">8 posts / 30 days</span>
+        </div>
+        <div class="post-list">
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 1</span>
+                    <span class="post-format fmt-carousel">Carousel</span>
+                    <span class="post-pillar">Education</span>
+                </div>
+                <div class="post-caption">Slide 1: "Your marketing has a blind spot. Here's proof."
+Slide 2: 78% of businesses lose customers from tracking gaps
+Slide 3: Average business loses $127K/year from missed follow-ups
+Slide 4: Only 42/100 average marketing visibility score
+Slide 5: The fix: track source, cost, speed, pipeline, revenue
+Slide 6: "Take the free 2-minute audit. Link in bio."
+
+Caption: You track your steps. Your sleep. Your macros. But not the thousands you spend on marketing? Take the free audit in our bio. 7 questions. 2 minutes. You'll get a personalized scorecard.</div>
+                <div class="post-cta">CTA: Link in bio</div>
+                <div class="post-hashtags">#MarketingVisibility #MarketingTips #SmallBusiness #Entrepreneur #MarketingStrategy</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 1</span>
+                    <span class="post-format fmt-reel">Reel</span>
+                    <span class="post-pillar">Behind-the-Scenes</span>
+                </div>
+                <div class="post-caption">Hook: "We used to sell tacos. Now we fix marketing."
+
+Script: Quick cuts -- food truck footage (or stock) -> laptop -> dashboard -> quiz results page.
+
+Voiceover: "4.5 years running a food truck taught us one thing: if you can't measure it, you can't improve it. We tracked every ingredient, every sale, every peak hour. Then we started helping businesses with marketing and realized... most of them are flying blind. So we built a free 2-minute audit that scores your marketing visibility. 500+ businesses have taken it. Average score: 42 out of 100. Think you can beat that?"</div>
+                <div class="post-cta">CTA: Link in bio to take the quiz</div>
+                <div class="post-hashtags">#FounderStory #FoodTruckToTech #MarketingAutomation #SmallBusinessOwner #Reels</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 2</span>
+                    <span class="post-format fmt-carousel">Carousel</span>
+                    <span class="post-pillar">Education</span>
+                </div>
+                <div class="post-caption">Slide 1: "5 signs your marketing budget is leaking"
+Slide 2: You can't name your cost per lead by channel
+Slide 3: Your follow-up time is measured in days, not minutes
+Slide 4: Your CRM is a glorified address book
+Slide 5: You "feel like" a channel works but can't prove it
+Slide 6: You spend hours building reports every month
+Slide 7: "Sound familiar? Take the free audit."
+
+Caption: If even ONE of these sounds familiar, your marketing has blind spots costing you money. Not your fault. Most businesses never set up proper tracking. Good news: it's fixable. Start with the free audit in our bio.</div>
+                <div class="post-cta">CTA: Link in bio</div>
+                <div class="post-hashtags">#MarketingBudget #BusinessTips #MarketingROI #LeadGeneration #SmallBusinessGrowth</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 2</span>
+                    <span class="post-format fmt-story">Story Series</span>
+                    <span class="post-pillar">Direct CTA</span>
+                </div>
+                <div class="post-caption">Story 1: "Quick question for you..." (poll sticker: Do you know your cost per lead? Yes / No)
+Story 2: "If you said no, you're not alone. 70% of businesses can't."
+Story 3: "We built a free 2-minute audit that shows you exactly where your tracking gaps are."
+Story 4: "You get a score, a radar chart, and 3 tips. Swipe up to try it."</div>
+                <div class="post-cta">CTA: Swipe up / Link sticker to quiz</div>
+                <div class="post-hashtags">#MarketingAudit #InteractiveStory #SmallBusiness</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 3</span>
+                    <span class="post-format fmt-reel">Reel</span>
+                    <span class="post-pillar">Social Proof</span>
+                </div>
+                <div class="post-caption">Hook: "She was spending $2K/month on Facebook ads. Here's what happened when we checked the data."
+
+Script: Talking head with text overlays.
+
+"A consultant came to us spending on 3 channels. She thought Facebook was her best. The data said otherwise. Email: 4x more revenue per dollar. Instagram: first touchpoint for 60% of best clients. Facebook: most expensive, lowest close rate. She reallocated based on data. Cost per acquisition dropped 35%. Same budget. Better results. That's what visibility does."</div>
+                <div class="post-cta">CTA: Link in bio for the free audit</div>
+                <div class="post-hashtags">#MarketingResults #CaseStudy #DataDriven #MarketingStrategy #BusinessGrowth</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 3</span>
+                    <span class="post-format fmt-carousel">Carousel</span>
+                    <span class="post-pillar">Education</span>
+                </div>
+                <div class="post-caption">Slide 1: "Marketing Visibility Score: What 500+ businesses taught us"
+Slide 2: Average score: 42/100
+Slide 3: Biggest gap: Revenue attribution
+Slide 4: Fastest win: UTM parameters (2-minute setup)
+Slide 5: Most dangerous: Half-tracked marketing creates confident wrong decisions
+Slide 6: "What's your score?"
+
+Caption: We've audited 500+ businesses. The patterns are clear. Most owners think their tracking is better than it is. The average score is 42/100. Where do you land? Free audit in bio.</div>
+                <div class="post-cta">CTA: Link in bio</div>
+                <div class="post-hashtags">#MarketingData #VisibilityScore #SmallBusinessMarketing #MarketingAudit</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 4</span>
+                    <span class="post-format fmt-reel">Reel</span>
+                    <span class="post-pillar">Behind-the-Scenes</span>
+                </div>
+                <div class="post-caption">Hook: "POV: you finally see where your marketing budget actually goes"
+
+Script: Screen recording walkthrough of quiz results page -- score ring animating, radar chart populating, benchmark bar filling, tips revealing.
+
+Text overlay: "This is what a marketing visibility scorecard looks like. Your score. Your radar chart. Your benchmarks. Your action plan. 2 minutes to get yours."</div>
+                <div class="post-cta">CTA: Link in bio for the free audit</div>
+                <div class="post-hashtags">#MarketingDashboard #Scorecard #POV #MarketingTips #FreeTools</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 4</span>
+                    <span class="post-format fmt-carousel">Carousel</span>
+                    <span class="post-pillar">Direct CTA</span>
+                </div>
+                <div class="post-caption">Slide 1: "Is your marketing actually working?"
+Slide 2: "7 questions."
+Slide 3: "2 minutes."
+Slide 4: "Completely free."
+Slide 5: "You get: A score (0-100), a radar chart, industry benchmarks, 3 personalized tips."
+Slide 6: "500+ businesses have taken it. Average score: 42/100."
+Slide 7: "What's yours? Link in bio."
+
+Caption: End of the month and you still don't know which marketing channel brings in the most revenue? Take the free audit. It takes less time than making coffee. Link in bio.</div>
+                <div class="post-cta">CTA: Link in bio</div>
+                <div class="post-hashtags">#FreeAudit #MarketingVisibility #TakeTheQuiz #SmallBusiness #MarketingTips</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TWITTER/X -->
+    <div class="section">
+        <div class="section-label">Microblogging</div>
+        <h2>Twitter/X (8 Posts)</h2>
+        <p style="margin-bottom: 20px;">Thread starters, quick stats, and quiz link drops. Concise, punchy, data-forward. Optimized for engagement and retweets.</p>
+
+        <div class="platform-header">
+            <h3>Twitter/X</h3>
+            <span class="count">8 posts / 30 days</span>
+        </div>
+        <div class="post-list">
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 1</span>
+                    <span class="post-format fmt-thread">Thread</span>
+                    <span class="post-pillar">Education</span>
+                </div>
+                <div class="post-caption">THREAD: 5 marketing metrics most businesses ignore (that actually move the needle)
+
+1/ Cost per lead BY CHANNEL. Not total spend. Per channel. You'd be surprised which one is 3-5x more expensive than the others.
+
+2/ Lead-to-close rate BY SOURCE. Not overall. By source. Your highest-volume channel might have the worst close rate.
+
+3/ Average follow-up time. If it's more than 4 hours, you're losing 30-50% of leads to competitors who respond faster.
+
+4/ Revenue attribution per campaign. Not per channel. Per campaign. The Facebook ad that got 1,000 clicks might have closed 0 deals.
+
+5/ Customer acquisition cost (including your time). Most people forget to include the hours they spend on marketing. That changes the math.
+
+How many of these do you track? Be honest.</div>
+                <div class="post-cta">CTA: Take the free marketing visibility audit to see how you score across all 5: [link]</div>
+                <div class="post-hashtags">#MarketingMetrics #SmallBusiness</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 1</span>
+                    <span class="post-format fmt-text">Quick Take</span>
+                    <span class="post-pillar">Education</span>
+                </div>
+                <div class="post-caption">Average business loses $127K/year from missed follow-ups.
+
+Not bad marketing. Not bad products. Just slow follow-up.
+
+Response time over 5 minutes drops conversion by 80%.
+
+That's a visibility problem, not a marketing one.</div>
+                <div class="post-cta">CTA: none (awareness only)</div>
+                <div class="post-hashtags">#MarketingStats #LeadGeneration</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 2</span>
+                    <span class="post-format fmt-text">Quick Take</span>
+                    <span class="post-pillar">Direct CTA</span>
+                </div>
+                <div class="post-caption">We audited 500+ businesses on their marketing visibility.
+
+Average score: 42/100.
+
+Most can't answer: "Which marketing channel drives the most revenue?"
+
+Free 2-minute audit. 7 questions. Score + radar chart + 3 tips.
+
+[link]</div>
+                <div class="post-cta">CTA: Direct link to quiz</div>
+                <div class="post-hashtags">#MarketingAudit #FreeTools</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 2</span>
+                    <span class="post-format fmt-text">Quick Take</span>
+                    <span class="post-pillar">Behind-the-Scenes</span>
+                </div>
+                <div class="post-caption">Hot take: half-tracked marketing is more dangerous than no tracking.
+
+Partial data creates confident wrong decisions.
+
+You cut the "underperforming" channel that was actually the first touchpoint for your best clients.
+
+Track everything or acknowledge you're guessing. The middle is the danger zone.</div>
+                <div class="post-cta">CTA: none (engagement bait)</div>
+                <div class="post-hashtags">#MarketingAttribution #HotTake</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 3</span>
+                    <span class="post-format fmt-thread">Thread</span>
+                    <span class="post-pillar">Social Proof</span>
+                </div>
+                <div class="post-caption">THREAD: A consultant was spending on 3 marketing channels and guessing which one worked best.
+
+Here's what the data actually showed:
+
+1/ She "felt like" Facebook was winning. Most likes, most engagement. Seemed obvious.
+
+2/ We set up proper attribution. Email was generating 4x the revenue per dollar vs Facebook.
+
+3/ Instagram was the FIRST touchpoint for 60% of her best clients. Without it, the email list wouldn't work.
+
+4/ Facebook? Most expensive. Lowest close rate. The "best" channel was actually the worst.
+
+5/ She reallocated budget based on data. CPA dropped 35% in 30 days. Same total spend.
+
+Stop guessing. Start tracking.</div>
+                <div class="post-cta">CTA: See where your marketing stands: [quiz link]</div>
+                <div class="post-hashtags">#MarketingROI #DataDriven</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 3</span>
+                    <span class="post-format fmt-text">Quick Take</span>
+                    <span class="post-pillar">Education</span>
+                </div>
+                <div class="post-caption">3 marketing tracking myths:
+
+1. "Google Analytics tells me everything" -- it doesn't. It stops at the website.
+
+2. "I'll set up tracking when I'm bigger" -- every month without it is lost data.
+
+3. "Attribution is too complicated" -- UTMs + CRM source tracking = 80% of the picture.
+
+Which one did you believe?</div>
+                <div class="post-cta">CTA: none (engagement)</div>
+                <div class="post-hashtags">#MarketingMyths #SmallBusiness</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 4</span>
+                    <span class="post-format fmt-text">Quick Take</span>
+                    <span class="post-pillar">Direct CTA</span>
+                </div>
+                <div class="post-caption">You track your steps.
+You track your calories.
+You track your sleep.
+
+But the thousands you spend on marketing every month?
+
+Guessing.
+
+Fix that in 2 minutes: [quiz link]</div>
+                <div class="post-cta">CTA: Direct quiz link</div>
+                <div class="post-hashtags">#MarketingVisibility #Accountability</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 4</span>
+                    <span class="post-format fmt-text">Quick Take</span>
+                    <span class="post-pillar">Social Proof</span>
+                </div>
+                <div class="post-caption">Companies with well-defined sales processes generate 18% more revenue. (Outreach.io 2026)
+
+AI-powered pipelines increase win rates 15-20%.
+
+CRM automation reduces manual data entry by 50%.
+
+The gap between businesses that track and businesses that guess is getting wider every quarter.
+
+Which side are you on?</div>
+                <div class="post-cta">CTA: Score your marketing visibility in 2 minutes: [quiz link]</div>
+                <div class="post-hashtags">#SalesProcess #MarketingAutomation #AI</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- FACEBOOK -->
+    <div class="section">
+        <div class="section-label">Community Platform</div>
+        <h2>Facebook (6 Posts)</h2>
+        <p style="margin-bottom: 20px;">Community-focused, conversational tone. Quiz shares, testimonial-style stories, and group-friendly discussion starters.</p>
+
+        <div class="platform-header">
+            <h3>Facebook</h3>
+            <span class="count">6 posts / 30 days</span>
+        </div>
+        <div class="post-list">
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 1</span>
+                    <span class="post-format fmt-share">Share/Link</span>
+                    <span class="post-pillar">Direct CTA</span>
+                </div>
+                <div class="post-caption">We just launched something we've been working on for a while -- a free 2-minute marketing visibility audit.
+
+You answer 7 quick questions about your marketing tracking, and you get:
+
+-- A visibility score (0-100)
+-- A radar chart mapping your strengths and gaps
+-- Industry benchmarks (how you compare to 500+ businesses)
+-- 3 personalized tips you can use this week
+
+It's completely free. No credit card. Takes less time than making coffee.
+
+We built it because most business owners are spending money on marketing and have no idea what's actually working. This shows you exactly where the gaps are.
+
+Try it out and let us know what you scored!</div>
+                <div class="post-cta">CTA: [Quiz link with preview card]</div>
+                <div class="post-hashtags">#FreeAudit #MarketingVisibility #SmallBusiness</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 1</span>
+                    <span class="post-format fmt-text">Text Post</span>
+                    <span class="post-pillar">Behind-the-Scenes</span>
+                </div>
+                <div class="post-caption">Honest question for business owners:
+
+When your last big deal closed, could you trace it back to the marketing that started the conversation?
+
+Like, the EXACT ad, post, or email that first put you on their radar?
+
+If the answer is no (or "sort of"), you're not alone. 70% of businesses we've worked with can't do this either.
+
+But the ones who CAN? They make very different budget decisions. And it shows in their revenue.
+
+What would change in your business if you could see the full picture?</div>
+                <div class="post-cta">CTA: Drop your thoughts in the comments. And if you want to see where your tracking stands, free audit in the link.</div>
+                <div class="post-hashtags">#BusinessOwner #MarketingROI #Attribution</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 2</span>
+                    <span class="post-format fmt-text">Text Post</span>
+                    <span class="post-pillar">Social Proof</span>
+                </div>
+                <div class="post-caption">Story time.
+
+A consultant came to us frustrated. She was spending on Facebook ads, Instagram, and email marketing. She thought Facebook was her winner because it got the most engagement.
+
+We set up tracking. The real data told a completely different story:
+
+-- Email was making 4x more revenue per dollar than Facebook
+-- Instagram was the entry point for her best clients
+-- Facebook was the most expensive channel with the lowest close rate
+
+She reallocated her budget based on data instead of feelings. Cost per new client dropped 35%. Same budget.
+
+The takeaway: your gut feel about marketing is probably wrong. The data usually is too, unless you're tracking the right things.
+
+If you're spending money on marketing and can't tell which dollar made you money, that's a visibility problem. And it's fixable.</div>
+                <div class="post-cta">CTA: Free 2-minute audit in comments</div>
+                <div class="post-hashtags">#MarketingSuccess #CaseStudy #SmallBusinessTips</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 3</span>
+                    <span class="post-format fmt-share">Share/Link</span>
+                    <span class="post-pillar">Education</span>
+                </div>
+                <div class="post-caption">Fun fact: the average business loses $127,000 per year from missed follow-ups alone. (Salesforce 2026)
+
+Not from bad products. Not from bad marketing. Just from being too slow to respond.
+
+Response time over 5 minutes drops your conversion rate by 80%.
+
+Most businesses follow up in HOURS. Some in DAYS.
+
+If your follow-up isn't automated, you're losing leads right now. While you're reading this.
+
+We built a free 2-minute audit that scores your follow-up speed (and 4 other marketing dimensions). 500+ businesses have taken it. Average score: 42/100.</div>
+                <div class="post-cta">CTA: [Quiz link]</div>
+                <div class="post-hashtags">#FollowUp #LeadGeneration #MarketingAutomation</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 3</span>
+                    <span class="post-format fmt-text">Text Post</span>
+                    <span class="post-pillar">Direct CTA</span>
+                </div>
+                <div class="post-caption">Raise your hand if you've ever:
+
+-- Spent money on ads and had no idea if they worked
+-- Made marketing budget decisions based on gut feel
+-- Spent hours building a spreadsheet report that nobody actually used
+-- Cut a marketing channel and secretly worried it was the wrong call
+-- Told yourself "I should really set up proper tracking" and then... didn't
+
+No judgment. All of that is normal. 78% of businesses have these same gaps.
+
+But here's the thing: every week those gaps exist is another week of blind spending.
+
+We made a free 2-minute audit that shows you exactly where your gaps are. No signup to start. Just 7 questions and you get a full scorecard.
+
+Try it. Worst case, you learn something useful.</div>
+                <div class="post-cta">CTA: [Quiz link in comments]</div>
+                <div class="post-hashtags">#RealTalk #MarketingVisibility #SmallBusinessOwner</div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="post-week">Week 4</span>
+                    <span class="post-format fmt-text">Text Post</span>
+                    <span class="post-pillar">Social Proof</span>
+                </div>
+                <div class="post-caption">Quick update: 500+ businesses have now taken our free marketing visibility audit.
+
+Some interesting patterns:
+
+-- Average score: 42/100 (most people score lower than they expect)
+-- Most common gap: Revenue attribution. Most can't trace a closed deal back to the marketing that started it.
+-- Fastest win: Adding UTM parameters to your top 3 traffic sources. Takes 2 minutes, transforms your visibility.
+-- Biggest blind spot: Half-tracked marketing creating false confidence
+
+If you haven't taken it yet, here's the link. 7 questions, 2 minutes, completely free. You get a score, a radar chart, benchmarks, and 3 tips.
+
+Drop your score in the comments if you take it -- curious to see what this group averages!</div>
+                <div class="post-cta">CTA: [Quiz link]</div>
+                <div class="post-hashtags">#MarketingAudit #CommunityChallenge #FreeTools</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <div class="footer-brand">Brothers Automate</div>
+    <div class="footer-tagline">Simple AI. Smart Results.</div>
+</div>
+
+</body>
+</html>

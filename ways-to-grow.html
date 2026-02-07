@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ways to Grow | Brothers Automate Marketing Visibility Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #F8FAFC;
+            color: #1E293B;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #2563EB; text-decoration: none; font-size: 14px; font-weight: 500; padding: 20px 0;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .back-link svg { width: 16px; height: 16px; }
+        .page-header {
+            background: linear-gradient(135deg, #1E3A5F 0%, #0F2440 100%);
+            color: #FFFFFF; padding: 48px 24px; margin-bottom: 40px;
+            position: relative; overflow: hidden;
+        }
+        .page-header::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(90deg, rgba(37,99,235,0.03) 0px, rgba(37,99,235,0.03) 1px, transparent 1px, transparent 60px),
+            repeating-linear-gradient(0deg, rgba(37,99,235,0.03) 0px, rgba(37,99,235,0.03) 1px, transparent 1px, transparent 60px);
+            pointer-events: none;
+        }
+        .page-header .container { position: relative; }
+        .page-badge {
+            display: inline-block; background: rgba(249,115,22,0.15); color: #F97316;
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px;
+            padding: 5px 12px; border-radius: 4px; margin-bottom: 16px;
+            border: 1px solid rgba(249,115,22,0.3);
+        }
+        .page-header h1 { font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+        .page-header p { color: rgba(255,255,255,0.7); font-size: 16px; }
+
+        .section { margin-bottom: 48px; }
+        .section-label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.5px; color: #F97316; margin-bottom: 8px;
+        }
+        .section h2 { font-size: 22px; font-weight: 700; color: #1E3A5F; margin-bottom: 16px; }
+        .section h3 { font-size: 17px; font-weight: 600; color: #1E3A5F; margin-bottom: 12px; margin-top: 24px; }
+        .section p { font-size: 15px; color: #1E293B; line-height: 1.7; }
+
+        /* Feature grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 4px;
+            padding: 20px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .feature-icon {
+            width: 36px; height: 36px;
+            background: #2563EB;
+            border-radius: 4px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .feature-icon svg { width: 18px; height: 18px; }
+        .feature-card h4 { font-size: 14px; font-weight: 600; color: #1E3A5F; margin-bottom: 4px; }
+        .feature-card p { font-size: 13px; color: #64748B; line-height: 1.5; }
+
+        /* Add-on cards */
+        .addon-grid {
+            display: grid;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .addon-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 4px;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            align-items: start;
+        }
+        .addon-info h4 { font-size: 15px; font-weight: 600; color: #1E3A5F; margin-bottom: 6px; }
+        .addon-info p { font-size: 14px; color: #64748B; line-height: 1.6; }
+        .addon-price {
+            text-align: right;
+            white-space: nowrap;
+        }
+        .addon-price .price {
+            font-size: 18px; font-weight: 700; color: #2563EB;
+        }
+        .addon-price .freq {
+            font-size: 12px; color: #64748B;
+            display: block;
+        }
+        .addon-tag {
+            display: inline-block;
+            font-size: 10px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.6px; padding: 3px 8px; border-radius: 3px;
+            margin-top: 8px;
+        }
+        .tag-popular { background: #FFF7ED; color: #EA580C; }
+        .tag-advanced { background: #FAF5FF; color: #9333EA; }
+        .tag-premium { background: #F0FDF4; color: #16A34A; }
+
+        /* Comparison table */
+        .comparison-table {
+            width: 100%; border-collapse: collapse;
+            background: #FFFFFF; border: 1px solid #E2E8F0;
+            border-radius: 4px; overflow: hidden;
+            margin: 20px 0;
+        }
+        .comparison-table th {
+            padding: 14px 16px; font-size: 13px; font-weight: 600;
+            text-align: left; border-bottom: 2px solid #E2E8F0;
+        }
+        .comparison-table th:first-child { color: #1E3A5F; }
+        .comparison-table th:nth-child(2) { background: #F0F4FF; color: #2563EB; text-align: center; }
+        .comparison-table th:nth-child(3) { background: #FFF7ED; color: #EA580C; text-align: center; }
+        .comparison-table td {
+            padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #F1F5F9;
+        }
+        .comparison-table td:nth-child(2),
+        .comparison-table td:nth-child(3) { text-align: center; }
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .check { color: #16A34A; font-weight: 700; }
+        .cross { color: #CBD5E1; }
+
+        /* ROI section */
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .roi-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 4px;
+            padding: 24px;
+            text-align: center;
+        }
+        .roi-card .scenario {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1px; color: #64748B; margin-bottom: 12px;
+        }
+        .roi-card .roi-number {
+            font-size: 32px; font-weight: 700; color: #2563EB; line-height: 1;
+        }
+        .roi-card .roi-label {
+            font-size: 13px; color: #64748B; margin-top: 6px;
+        }
+        .roi-card .roi-detail {
+            font-size: 12px; color: #94A3B8; margin-top: 12px; line-height: 1.5;
+        }
+
+        /* Retainer tiers */
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .tier-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 4px;
+            padding: 24px;
+            position: relative;
+        }
+        .tier-card.highlighted {
+            border-color: #2563EB;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+        }
+        .tier-card.highlighted::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -10px; left: 50%; transform: translateX(-50%);
+            background: #2563EB; color: #FFFFFF;
+            font-size: 10px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.8px; padding: 3px 10px; border-radius: 3px;
+        }
+        .tier-card .tier-price {
+            font-size: 28px; font-weight: 700; color: #2563EB;
+            margin-bottom: 2px;
+        }
+        .tier-card .tier-freq {
+            font-size: 13px; color: #64748B; margin-bottom: 12px;
+        }
+        .tier-card h4 {
+            font-size: 15px; font-weight: 600; color: #1E3A5F;
+            margin-bottom: 8px;
+        }
+        .tier-card p {
+            font-size: 13px; color: #64748B; line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .tier-list {
+            list-style: none; padding: 0;
+        }
+        .tier-list li {
+            font-size: 13px; color: #1E293B; padding: 4px 0 4px 18px;
+            position: relative;
+        }
+        .tier-list li::before {
+            content: '';
+            position: absolute; left: 0; top: 10px;
+            width: 8px; height: 8px; background: #2563EB;
+            border-radius: 2px;
+        }
+
+        .divider { height: 1px; background: #E2E8F0; margin: 32px 0; }
+
+        /* CTA banner */
+        .cta-banner {
+            background: linear-gradient(135deg, #1E3A5F 0%, #0F2440 100%);
+            border-radius: 4px;
+            padding: 32px;
+            text-align: center;
+            color: #FFFFFF;
+            margin: 32px 0;
+        }
+        .cta-banner h3 {
+            font-size: 20px; font-weight: 700; color: #FFFFFF; margin-bottom: 8px;
+        }
+        .cta-banner p {
+            font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 0;
+        }
+        .cta-banner .price-highlight {
+            font-size: 28px; font-weight: 700; color: #F97316;
+            display: block; margin: 12px 0 4px;
+        }
+        .cta-banner .price-note {
+            font-size: 13px; color: rgba(255,255,255,0.5);
+        }
+
+        .footer {
+            background: #1E3A5F; color: rgba(255,255,255,0.7);
+            text-align: center; padding: 32px 24px; margin-top: 48px;
+        }
+        .footer-brand { font-size: 15px; font-weight: 600; color: #FFFFFF; }
+        .footer-tagline { font-size: 13px; color: #F97316; font-weight: 500; margin-top: 2px; }
+
+        @media (max-width: 640px) {
+            .page-header { padding: 36px 20px; }
+            .page-header h1 { font-size: 24px; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .roi-grid { grid-template-columns: 1fr; }
+            .tier-grid { grid-template-columns: 1fr; }
+            .addon-card { grid-template-columns: 1fr; }
+            .addon-price { text-align: left; }
+            .comparison-table { font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-header">
+    <div class="container">
+        <a href="index.html" class="back-link" style="color: rgba(255,255,255,0.6);">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12L6 8l4-4"/></svg>
+            Back to Preview Hub
+        </a>
+        <div class="page-badge">Growth</div>
+        <h1>Ways to Grow</h1>
+        <p>What is included in the base build, growth add-ons, and ROI projections.</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- WHAT'S INCLUDED -->
+    <div class="section">
+        <div class="section-label">Base Build</div>
+        <h2>What's Included ($3,497 One-Time)</h2>
+        <p style="margin-bottom: 16px;">Everything needed to go from zero to a fully deployed, self-running quiz funnel. Built in 7 days. You own the code, the data, and the database. No monthly fees.</p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.5"><rect x="2" y="2" width="14" height="14" rx="2"/><path d="M6 9h6M9 6v6"/></svg>
+                </div>
+                <div>
+                    <h4>Landing Page</h4>
+                    <p>SEO-optimized copy with headline, 5 benefits, social proof, and CTA. Built on Astro for blazing-fast load times.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.5"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l3 2"/></svg>
+                </div>
+                <div>
+                    <h4>7-Question Quiz Engine</h4>
+                    <p>Interactive quiz with 7 input types (cards, sliders, tags, emoji, multiple choice, toggle, stars). Progress bar and transitions.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.5"><path d="M3 13l4-4 3 3 5-6"/><rect x="2" y="2" width="14" height="14" rx="2"/></svg>
+                </div>
+                <div>
+                    <h4>Scorecard Results Page</h4>
+                    <p>Score ring (0-100), radar chart across 5 dimensions, industry benchmark comparison, 3 personalized tips, hidden insight toggle.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.5"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M2 7h14"/></svg>
+                </div>
+                <div>
+                    <h4>23 Personalized Emails</h4>
+                    <p>5 sequences (Welcome, Cold, Warm, Hot, Re-Engagement) with profile blocks and answer callbacks. Auto-scheduled via cron.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.5"><path d="M3 3h12v12H3z"/><path d="M3 7h12M7 3v12"/></svg>
+                </div>
+                <div>
+                    <h4>85 Content Blocks</h4>
+                    <p>Profile-specific paragraphs and answer-aware callback snippets injected into emails for deep personalization.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.5"><path d="M9 2v14M2 9h14"/><circle cx="9" cy="9" r="7"/></svg>
+                </div>
+                <div>
+                    <h4>Analytics Dashboard</h4>
+                    <p>Password-protected admin panel with funnel metrics, completion rates, temperature distribution, answer analysis, UTM sources.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.5"><path d="M4 9a5 5 0 015-5h0a5 5 0 015 5v4H4V9z"/><path d="M7 13v1a2 2 0 004 0v-1"/></svg>
+                </div>
+                <div>
+                    <h4>Supabase Backend</h4>
+                    <p>Full database: leads, quiz responses, email templates, content blocks, analytics events. Single command setup.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.5"><path d="M9 2l7 4v6l-7 4-7-4V6l7-4z"/></svg>
+                </div>
+                <div>
+                    <h4>Vercel Deployment</h4>
+                    <p>Production-ready static build with edge functions for quiz submission, email sending, and analytics. Auto-deploys on push.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-banner">
+            <h3>Marketing Visibility System</h3>
+            <p>Done-for-you quiz funnel. Live in 7 days. You own everything.</p>
+            <span class="price-highlight">$3,497</span>
+            <span class="price-note">One-time. No monthly fees. Includes revisions.</span>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- GROWTH ADD-ONS -->
+    <div class="section">
+        <div class="section-label">Upsell Opportunities</div>
+        <h2>Growth Add-Ons</h2>
+        <p style="margin-bottom: 20px;">After the base build is live and generating leads, these add-ons expand reach, improve conversion, and maximize the return on your quiz funnel investment.</p>
+
+        <div class="addon-grid">
+            <div class="addon-card">
+                <div class="addon-info">
+                    <h4>Monthly Optimization Retainer</h4>
+                    <p>Ongoing analysis, A/B testing, email optimization, and funnel improvements. Three tiers based on your involvement level and traffic volume. Best started 30 days after deployment when you have real data to optimize.</p>
+                    <span class="addon-tag tag-popular">Most Popular Upsell</span>
+                </div>
+                <div class="addon-price">
+                    <span class="price">$500-$3,000</span>
+                    <span class="freq">/month</span>
+                </div>
+            </div>
+
+            <div class="addon-card">
+                <div class="addon-info">
+                    <h4>Second Quiz Funnel (Different Angle)</h4>
+                    <p>Build a second quiz targeting a different audience segment or pain point. Example: "What's Your Marketing Maturity Level?" for a more educational angle, or a vertical-specific version for a niche audience. Reuses your design system and brand identity.</p>
+                    <span class="addon-tag tag-premium">High Impact</span>
+                </div>
+                <div class="addon-price">
+                    <span class="price">$2,497</span>
+                    <span class="freq">one-time</span>
+                </div>
+            </div>
+
+            <div class="addon-card">
+                <div class="addon-info">
+                    <h4>Video Testimonial Integration</h4>
+                    <p>Add video testimonials to the landing page and results page. Includes recording guidance, editing, and embed. Social proof that converts 2-3x better than text testimonials. Requires 2-3 willing clients.</p>
+                </div>
+                <div class="addon-price">
+                    <span class="price">$997</span>
+                    <span class="freq">one-time</span>
+                </div>
+            </div>
+
+            <div class="addon-card">
+                <div class="addon-info">
+                    <h4>Advanced Attribution Tracking</h4>
+                    <p>Multi-touch attribution model connecting quiz leads to closed deals. Integrates with your CRM (HubSpot, Pipedrive, etc.) to track the full journey from quiz start to revenue. Includes custom dashboard with LTV by quiz profile and channel.</p>
+                    <span class="addon-tag tag-advanced">Advanced</span>
+                </div>
+                <div class="addon-price">
+                    <span class="price">$1,997</span>
+                    <span class="freq">one-time</span>
+                </div>
+            </div>
+
+            <div class="addon-card">
+                <div class="addon-info">
+                    <h4>Chatbot Integration</h4>
+                    <p>AI-powered chatbot on the results page that answers prospect questions in real-time, books calls, and provides additional personalized recommendations based on quiz answers. Trained on your services and objection responses.</p>
+                </div>
+                <div class="addon-price">
+                    <span class="price">$1,497</span>
+                    <span class="freq">one-time</span>
+                </div>
+            </div>
+
+            <div class="addon-card">
+                <div class="addon-info">
+                    <h4>SMS Sequences</h4>
+                    <p>Add text message follow-ups alongside email sequences. Best for hot leads where speed matters. Includes 5-8 SMS messages triggered by quiz completion, timed alongside email sequence. Requires Twilio account.</p>
+                </div>
+                <div class="addon-price">
+                    <span class="price">$997</span>
+                    <span class="freq">one-time + usage</span>
+                </div>
+            </div>
+
+            <div class="addon-card">
+                <div class="addon-info">
+                    <h4>Custom CRM Integration</h4>
+                    <p>Direct pipeline integration with your existing CRM. Quiz completions create contacts with profile, score, answers, and temperature. Automatic deal creation for hot leads. Supports HubSpot, Pipedrive, Salesforce, and Zoho.</p>
+                    <span class="addon-tag tag-advanced">Advanced</span>
+                </div>
+                <div class="addon-price">
+                    <span class="price">$1,497</span>
+                    <span class="freq">one-time</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- RETAINER TIERS -->
+    <div class="section">
+        <div class="section-label">Monthly Optimization</div>
+        <h2>Optimization Retainer Tiers</h2>
+        <p style="margin-bottom: 20px;">Start 30 days after deployment. Each tier includes a monthly report with data analysis, recommendations, and implementation (varies by tier).</p>
+
+        <div class="tier-grid">
+            <div class="tier-card">
+                <div class="tier-price">$500</div>
+                <div class="tier-freq">/month</div>
+                <h4>Optimization Insights</h4>
+                <p>Best for teams who implement themselves.</p>
+                <ul class="tier-list">
+                    <li>Monthly analytics report</li>
+                    <li>Funnel performance analysis</li>
+                    <li>A/B test recommendations</li>
+                    <li>Email sequence optimization tips</li>
+                    <li>Benchmark comparison</li>
+                </ul>
+            </div>
+            <div class="tier-card highlighted">
+                <div class="tier-price">$1,500</div>
+                <div class="tier-freq">/month</div>
+                <h4>Optimization Partner</h4>
+                <p>Best for teams who want implementation done.</p>
+                <ul class="tier-list">
+                    <li>Everything in Insights tier</li>
+                    <li>We implement A/B tests for you</li>
+                    <li>Email copy optimization</li>
+                    <li>Landing page tweaks</li>
+                    <li>Monthly strategy call (30 min)</li>
+                    <li>Priority email support</li>
+                </ul>
+            </div>
+            <div class="tier-card">
+                <div class="tier-price">$3,000</div>
+                <div class="tier-freq">/month</div>
+                <h4>Growth Accelerator</h4>
+                <p>Best for funnels with significant traffic.</p>
+                <ul class="tier-list">
+                    <li>Everything in Partner tier</li>
+                    <li>Ad creative testing</li>
+                    <li>New question/profile experiments</li>
+                    <li>Conversion rate optimization</li>
+                    <li>Bi-weekly strategy calls</li>
+                    <li>Slack channel access</li>
+                    <li>Custom reporting dashboard</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- COMPARISON TABLE -->
+    <div class="section">
+        <div class="section-label">Comparison</div>
+        <h2>Base Build vs. Growth Package</h2>
+        <p style="margin-bottom: 12px;">See exactly what's included at each level.</p>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Base Build ($3,497)</th>
+                    <th>Base + Growth Add-Ons</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Landing page</td>
+                    <td><span class="check">Yes</span></td>
+                    <td><span class="check">Yes</span></td>
+                </tr>
+                <tr>
+                    <td>7-question quiz engine</td>
+                    <td><span class="check">Yes</span></td>
+                    <td><span class="check">Yes</span></td>
+                </tr>
+                <tr>
+                    <td>Scorecard results (radar + score ring)</td>
+                    <td><span class="check">Yes</span></td>
+                    <td><span class="check">Yes</span></td>
+                </tr>
+                <tr>
+                    <td>23 personalized emails</td>
+                    <td><span class="check">Yes</span></td>
+                    <td><span class="check">Yes + optimized</span></td>
+                </tr>
+                <tr>
+                    <td>85 content blocks</td>
+                    <td><span class="check">Yes</span></td>
+                    <td><span class="check">Yes + expanded</span></td>
+                </tr>
+                <tr>
+                    <td>Analytics dashboard</td>
+                    <td><span class="check">Yes</span></td>
+                    <td><span class="check">Yes + custom</span></td>
+                </tr>
+                <tr>
+                    <td>Supabase + Vercel deployment</td>
+                    <td><span class="check">Yes</span></td>
+                    <td><span class="check">Yes</span></td>
+                </tr>
+                <tr>
+                    <td>Video testimonials</td>
+                    <td><span class="cross">--</span></td>
+                    <td><span class="check">Yes</span></td>
+                </tr>
+                <tr>
+                    <td>CRM integration</td>
+                    <td><span class="cross">--</span></td>
+                    <td><span class="check">Yes</span></td>
+                </tr>
+                <tr>
+                    <td>Multi-touch attribution</td>
+                    <td><span class="cross">--</span></td>
+                    <td><span class="check">Yes</span></td>
+                </tr>
+                <tr>
+                    <td>SMS sequences</td>
+                    <td><span class="cross">--</span></td>
+                    <td><span class="check">Yes</span></td>
+                </tr>
+                <tr>
+                    <td>AI chatbot</td>
+                    <td><span class="cross">--</span></td>
+                    <td><span class="check">Yes</span></td>
+                </tr>
+                <tr>
+                    <td>Monthly optimization</td>
+                    <td><span class="cross">--</span></td>
+                    <td><span class="check">$500-$3K/mo</span></td>
+                </tr>
+                <tr>
+                    <td>Second quiz funnel</td>
+                    <td><span class="cross">--</span></td>
+                    <td><span class="check">$2,497</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ROI PROJECTIONS -->
+    <div class="section">
+        <div class="section-label">Projections</div>
+        <h2>ROI Projections</h2>
+        <p style="margin-bottom: 20px;">Conservative estimates based on quiz funnel industry benchmarks and the Brothers Automate $3,497 service price point. Your results will vary based on traffic volume, traffic quality, and sales process.</p>
+
+        <div class="roi-grid">
+            <div class="roi-card">
+                <div class="scenario">Conservative</div>
+                <div class="roi-number">$10.5K</div>
+                <div class="roi-label">Revenue from 1,000 completions</div>
+                <div class="roi-detail">
+                    100 hot leads (10%)<br>
+                    20 calls booked (20%)<br>
+                    3 closed deals (15%)<br>
+                    3 x $3,497 = $10,491
+                </div>
+            </div>
+            <div class="roi-card">
+                <div class="scenario">Expected</div>
+                <div class="roi-number">$35K</div>
+                <div class="roi-label">Revenue from 1,000 completions</div>
+                <div class="roi-detail">
+                    125 hot leads (12.5%)<br>
+                    38 calls booked (30%)<br>
+                    10 closed deals (25%)<br>
+                    10 x $3,497 = $34,970
+                </div>
+            </div>
+            <div class="roi-card">
+                <div class="scenario">Optimistic</div>
+                <div class="roi-number">$52K</div>
+                <div class="roi-label">Revenue from 1,000 completions</div>
+                <div class="roi-detail">
+                    150 hot leads (15%)<br>
+                    53 calls booked (35%)<br>
+                    15 closed deals (28%)<br>
+                    15 x $3,497 = $52,455
+                </div>
+            </div>
+        </div>
+
+        <h3>Cost Analysis</h3>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Conservative</th>
+                    <th>Expected</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Quiz build cost</td>
+                    <td>$3,497</td>
+                    <td>$3,497</td>
+                </tr>
+                <tr>
+                    <td>Monthly ad spend (Meta)</td>
+                    <td>$1,000</td>
+                    <td>$2,000</td>
+                </tr>
+                <tr>
+                    <td>Cost per quiz start</td>
+                    <td>$4</td>
+                    <td>$3</td>
+                </tr>
+                <tr>
+                    <td>Quiz completions/month</td>
+                    <td>188</td>
+                    <td>500</td>
+                </tr>
+                <tr>
+                    <td>Leads captured/month</td>
+                    <td>150</td>
+                    <td>400</td>
+                </tr>
+                <tr>
+                    <td>Cost per lead</td>
+                    <td>$6.67</td>
+                    <td>$5.00</td>
+                </tr>
+                <tr>
+                    <td>Revenue/month (estimated)</td>
+                    <td>$1,750</td>
+                    <td>$5,830</td>
+                </tr>
+                <tr>
+                    <td><strong>Payback period</strong></td>
+                    <td><strong>2-3 months</strong></td>
+                    <td><strong>1 month</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="margin-top: 16px; font-size: 13px; color: #64748B;"><strong>Note:</strong> These projections do not include warm lead conversions (score 50-79) which typically close at a lower rate over a longer timeline. Including warm leads would increase total revenue by an estimated 30-50%. ROI improves dramatically over time as the quiz runs on autopilot with zero incremental build cost.</p>
+    </div>
+
+</div>
+
+<div class="footer">
+    <div class="footer-brand">Brothers Automate</div>
+    <div class="footer-tagline">Simple AI. Smart Results.</div>
+</div>
+
+</body>
+</html>

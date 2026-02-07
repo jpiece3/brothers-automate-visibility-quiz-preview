@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Copy Explainer - Brothers Automate Marketing Visibility Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#F8FAFC;color:#1E293B;line-height:1.7}
+.container{max-width:880px;margin:0 auto;padding:24px 20px}
+.hero{background:linear-gradient(135deg,#1E3A5F 0%,#2563EB 100%);color:#fff;padding:48px 32px;border-radius:8px;margin-bottom:32px;text-align:center}
+.hero h1{font-size:2rem;font-weight:700;margin-bottom:8px}
+.hero p{color:rgba(255,255,255,0.85);font-size:1.05rem}
+.section{background:#fff;border:1px solid #E2E8F0;border-radius:6px;margin-bottom:16px;overflow:hidden}
+.section-header{padding:16px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;border-left:4px solid #2563EB}
+.section-header h2{font-size:1.1rem;font-weight:600;color:#1E3A5F}
+.section-header .num{background:#2563EB;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;margin-right:12px;flex-shrink:0}
+.section-header .left{display:flex;align-items:center}
+.arrow{color:#64748B;font-size:1rem;transition:transform 0.2s}
+.section-header.open .arrow{transform:rotate(180deg)}
+.section-body{padding:0 24px;max-height:0;overflow:hidden;transition:max-height 0.3s ease}
+.section-body.open{max-height:none;padding:16px 24px 24px}
+.section-body p{margin-bottom:12px;color:#475569}
+.section-body h3{font-size:1rem;font-weight:600;color:#1E3A5F;margin:20px 0 8px}
+.section-body h4{font-size:0.9rem;font-weight:600;color:#2563EB;margin:16px 0 6px}
+.section-body ul,.section-body ol{margin:8px 0 16px 20px;color:#475569}
+.section-body li{margin-bottom:6px}
+.highlight{background:#EFF6FF;border-left:3px solid #2563EB;padding:12px 16px;border-radius:0 4px 4px 0;margin:12px 0;font-size:0.9rem}
+.tag{display:inline-block;background:#FFF7ED;color:#F97316;font-size:0.75rem;font-weight:600;padding:2px 8px;border-radius:4px;margin:2px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.9rem}
+th{background:#F1F5F9;text-align:left;padding:8px 12px;font-weight:600;color:#1E3A5F;border-bottom:2px solid #E2E8F0}
+td{padding:8px 12px;border-bottom:1px solid #F1F5F9;color:#475569}
+footer{text-align:center;color:#94A3B8;font-size:0.8rem;padding:32px 0 16px;margin-top:16px}
+@media(max-width:600px){.container{padding:12px}.hero{padding:32px 20px}.hero h1{font-size:1.5rem}.section-body.open{padding:12px 16px 20px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+<h1>Quiz Copy Explainer</h1>
+<p>The strategy behind every question, answer, and word in your marketing visibility quiz</p>
+</div>
+
+<!-- SECTION 1: Question Rationale -->
+<div class="section">
+<div class="section-header open" onclick="toggle(this)">
+<div class="left"><div class="num">1</div><h2>Question Rationale</h2></div>
+<span class="arrow">&#9660;</span>
+</div>
+<div class="section-body open">
+<p>Every question in this quiz serves a dual purpose: it gathers data for lead scoring AND delivers an experience that makes the prospect feel understood. Here's why each question exists.</p>
+
+<h3>Q1: Lead Source Tracking (Card Selection)</h3>
+<p><strong>Why this question:</strong> Lead source tracking is the foundation of marketing visibility. It's also the easiest gap to understand. Starting with this question establishes the quiz topic immediately and gives the prospect a clear "aha" about where they stand.</p>
+<p><strong>Why card selection:</strong> Card selection creates a visual, tactile experience. Each option is distinct and recognizable. Prospects immediately identify with one card, which creates emotional investment in the quiz from the first click.</p>
+<p><strong>Diagnostic role:</strong> This is diagnostic question #1 (current_situation). The answer is referenced in 4 emails via answer callbacks to create personalized follow-up.</p>
+
+<h3>Q2: Manual Reporting Hours (Scale Slider)</h3>
+<p><strong>Why this question:</strong> Time spent on manual reporting quantifies the economic cost of poor visibility. A slider creates a concrete, numerical answer that makes the pain tangible. "5 hours" feels more real than "a lot of time."</p>
+<p><strong>Why scale slider:</strong> It breaks the pattern after card selection. Sliders are satisfying to interact with and the real-time value display creates a micro-moment of self-assessment.</p>
+
+<h3>Q3: Marketing Tool Stack (Tag Cloud)</h3>
+<p><strong>Why this question:</strong> Tool stack reveals marketing maturity better than any self-assessment question. It also feeds 3 radar dimensions (Lead Source, Follow-Up, Pipeline) because the tools someone uses directly predict their capabilities.</p>
+<p><strong>Why tag cloud:</strong> Multi-select is important here because tool usage isn't either/or. The tag cloud format feels casual and low-pressure ("select all that apply") which encourages honest answers.</p>
+
+<h3>Q4: Budget Confidence (Emoji Scale)</h3>
+<p><strong>Why this question:</strong> Confidence in budget allocation is the emotional core of marketing visibility. This question surfaces the feeling that something isn't right, even for people who "think" their marketing is fine.</p>
+<p><strong>Why emoji scale:</strong> Emojis reduce the cognitive load of evaluating abstract concepts like "confidence." A face captures the feeling faster than a 1-5 scale. It also adds personality to the quiz experience.</p>
+
+<h3>Q5: Revenue Attribution (Multiple Choice)</h3>
+<p><strong>Why this question:</strong> Revenue attribution is the ultimate test of marketing visibility. This question directly measures whether the prospect can connect marketing effort to business outcomes, which is the core value proposition of Brothers Automate.</p>
+<p><strong>Why multiple choice:</strong> The answers follow a clear progression from "no attribution" to "full multi-touch." This structured format makes it easy for prospects to identify their exact level without ambiguity.</p>
+<p><strong>Diagnostic role:</strong> This is diagnostic question #2 (desired_outcome). The answer is referenced in 3 emails via answer callbacks.</p>
+
+<h3>Q6: Investment Readiness (Yes/No Toggle)</h3>
+<p><strong>Why this question:</strong> This is a pure buying signal. It contributes 25 points to the buying readiness score (the highest-weighted single question). It's placed late in the quiz when the prospect has already reflected on their gaps.</p>
+<p><strong>Why yes/no toggle:</strong> Binary choice creates decisive energy. After 5 questions of nuanced answers, a simple toggle feels refreshing and creates a psychological commitment moment.</p>
+
+<h3>Q7: Revenue Clarity Priority (Star Rating)</h3>
+<p><strong>Why this question:</strong> Priority level confirms the prospect's motivation. Combined with Q6, it determines buying readiness. A high priority with no timeline readiness = warm. High priority + timeline = hot.</p>
+<p><strong>Why star rating:</strong> Stars are universally understood, feel quick, and end the quiz on a satisfying interaction. The labels ("nice to have" to "business critical") frame the scale meaningfully.</p>
+</div>
+</div>
+
+<!-- SECTION 2: Answer Psychology -->
+<div class="section">
+<div class="section-header" onclick="toggle(this)">
+<div class="left"><div class="num">2</div><h2>Answer Psychology</h2></div>
+<span class="arrow">&#9660;</span>
+</div>
+<div class="section-body">
+<p>Every answer option is carefully worded to feel non-judgmental while revealing honest information about the prospect's situation.</p>
+
+<h3>Q1 Answer Design</h3>
+<table>
+<tr><th>Answer</th><th>Psychological Intent</th></tr>
+<tr><td>"I don't really track this"</td><td>Uses "really" to soften. Nobody wants to admit zero tracking. "Really" gives them permission to be honest.</td></tr>
+<tr><td>"I check likes/clicks"</td><td>Validates the effort while revealing it's surface-level. Calling them "likes or clicks" signals vanity metrics without saying it.</td></tr>
+<tr><td>"UTM links on some campaigns"</td><td>Acknowledges sophistication. "Some but not everything" lets them be honest about the gap without feeling bad.</td></tr>
+<tr><td>"Tracking on most channels, monthly review"</td><td>Respects the work they've done. "Most" and "monthly" are specific enough to be credible.</td></tr>
+<tr><td>"Every lead tagged with source, medium, campaign"</td><td>Technical language signals this is the gold standard. Only truly advanced users will select this.</td></tr>
+</table>
+
+<h3>Q4 Emoji Strategy</h3>
+<p>The emoji scale maps to actual emotional states, not just numbers:</p>
+<ul>
+<li><strong>Dizzy face:</strong> Acknowledges confusion without shame. "Total guesswork" is direct but non-judgmental.</li>
+<li><strong>Thinking face:</strong> "Mostly guessing" captures the most common state, where people suspect they're guessing but hope they're not.</li>
+<li><strong>Neutral face:</strong> "Some idea, big blind spots" is the honest middle. The word "blind spots" normalizes not knowing everything.</li>
+<li><strong>Smiling face:</strong> "Pretty confident" rewards those who've done the work while leaving room for improvement.</li>
+<li><strong>Star struck:</strong> "Know exactly where every dollar goes" is aspirational. Very few will select this, which is the point.</li>
+</ul>
+
+<h3>Q6 Toggle Framing</h3>
+<p>"Yes, let's do this" is active and enthusiastic. It creates a micro-commitment. "Not right now" is gentle rejection that doesn't close the door. "Not right now" implies "maybe later" which keeps the relationship warm.</p>
+</div>
+</div>
+
+<!-- SECTION 3: Scoring Logic -->
+<div class="section">
+<div class="section-header" onclick="toggle(this)">
+<div class="left"><div class="num">3</div><h2>Scoring Logic Explained</h2></div>
+<span class="arrow">&#9660;</span>
+</div>
+<div class="section-body">
+<p>This quiz uses a dual scoring system. This is unusual and intentional.</p>
+
+<h3>Why Two Scores?</h3>
+<div class="highlight">
+<strong>Visibility Score (shown to user):</strong> Average of 5 radar dimensions. Higher = better marketing maturity. This is what the prospect sees and cares about.<br><br>
+<strong>Buying Readiness Score (internal):</strong> Measures gaps + urgency. Higher = hotter lead. This determines which email sequence they receive and which CTAs they see.
+</div>
+
+<h3>The Inversion Problem</h3>
+<p>The most interesting design decision in this quiz: marketing maturity and buying readiness are inversely correlated. A "Flying Blind" prospect (low maturity) is usually a HOT lead (many gaps to fix). A "Machine Mode" prospect (high maturity) is usually COLD (few gaps).</p>
+<p>If we showed the buying readiness score, a prospect with terrible tracking would see "92/100" and think they're doing great. That's confusing and wrong. So we show the visibility score (maturity) and use buying readiness internally for routing.</p>
+
+<h3>Weight Distribution</h3>
+<table>
+<tr><th>Component</th><th>Weight</th><th>Questions</th><th>Why This Weight</th></tr>
+<tr><td>NEED</td><td>30%</td><td>Q1 + Q4</td><td>Size of the gap is the strongest buying signal</td></tr>
+<tr><td>TIMELINE</td><td>25%</td><td>Q6</td><td>Willingness to act now separates hot from warm</td></tr>
+<tr><td>ECONOMICS</td><td>20%</td><td>Q2 + Q7</td><td>Economic pain + priority = budget justification</td></tr>
+<tr><td>FIT</td><td>15%</td><td>Q3</td><td>Tool gaps reveal service fit</td></tr>
+<tr><td>AUTHORITY</td><td>10%</td><td>Q5</td><td>Attribution maturity reveals decision-making sophistication</td></tr>
+</table>
+</div>
+</div>
+
+<!-- SECTION 4: Email Sequence Strategy -->
+<div class="section">
+<div class="section-header" onclick="toggle(this)">
+<div class="left"><div class="num">4</div><h2>Email Sequence Strategy</h2></div>
+<span class="arrow">&#9660;</span>
+</div>
+<div class="section-body">
+<h3>Sequence Architecture</h3>
+<p>23 emails across 5 sequences, with temperature determining which path a lead takes:</p>
+
+<table>
+<tr><th>Sequence</th><th>Emails</th><th>Temperature</th><th>Strategy</th></tr>
+<tr><td>Welcome</td><td>3</td><td>All</td><td>Deliver value, build rapport, soft intro to offer</td></tr>
+<tr><td>Cold Nurture</td><td>7</td><td>0-49</td><td>Educate, build awareness of the problem, long-term trust</td></tr>
+<tr><td>Warm Activation</td><td>6</td><td>50-79</td><td>Case studies, objection handling, clear offer</td></tr>
+<tr><td>Hot Path</td><td>4</td><td>80-100</td><td>Direct CTA, urgency, fast-track to conversation</td></tr>
+<tr><td>Re-Engagement</td><td>3</td><td>All (post-sequence)</td><td>Check in, new resource, final value recap</td></tr>
+</table>
+
+<h3>Why Cold Gets 7 Emails</h3>
+<p>Cold leads need the most education. They either have strong systems (few gaps) or no urgency. The 7-email sequence builds awareness gradually: education first (days 1-5), problem quantification (day 8), proof (day 12), vision of the solution (day 17), and a soft check-in (day 23). This is a 3+ week nurture that respects their timeline.</p>
+
+<h3>Why Hot Gets Only 4 Emails</h3>
+<p>Hot leads don't need convincing. They need a clear path to action. Four emails over 9 days: direct CTA (day 1), proof it works fast (day 3), scarcity (day 6), and a respectful close (day 9). More than 4 emails would feel pushy for someone already interested.</p>
+
+<h3>Personalization Layers</h3>
+<p>Emails use three layers of personalization:</p>
+<ol>
+<li><strong>Temperature:</strong> Determines which sequence track (hot/warm/cold)</li>
+<li><strong>Profile blocks:</strong> 1-3 sentences injected into 10 emails, matched to the prospect's profile (Flying Blind, Partially Wired, etc.)</li>
+<li><strong>Answer callbacks:</strong> 1-2 sentences referencing the prospect's specific quiz answers for Q1 and Q5</li>
+</ol>
+</div>
+</div>
+
+<!-- SECTION 5: Persuasion Techniques -->
+<div class="section">
+<div class="section-header" onclick="toggle(this)">
+<div class="left"><div class="num">5</div><h2>Persuasion Techniques Used</h2></div>
+<span class="arrow">&#9660;</span>
+</div>
+<div class="section-body">
+
+<h4>1. The Accountability Gap</h4>
+<p>The landing page opens with: "You track your steps, calories, sleep... but not your marketing spend?" This creates cognitive dissonance. People who track personal metrics feel the absurdity of not tracking business metrics.</p>
+
+<h4>2. Benchmarking / Social Comparison</h4>
+<p>"500+ businesses. Average score: 42." Humans are wired to compare. A benchmark makes the score meaningful and motivates action. Whether above or below average, there's a story to tell.</p>
+
+<h4>3. The Curiosity Gap</h4>
+<p>"Hidden insight" on the results page exploits the curiosity gap. A toggle that says "Reveal hidden insight" is almost impossible not to click. This increases engagement time on the results page and delivers value.</p>
+
+<h4>4. Loss Aversion</h4>
+<p>The quiz frames gaps as "revenue leaks" and "blind spots." Loss aversion is 2x stronger than gain motivation. "Stop losing money" is more compelling than "make more money."</p>
+
+<h4>5. Specific Numbers</h4>
+<p>Research-backed statistics (78% of businesses lose customers from lack of tracking, average $127K lost from missed follow-ups) create credibility. Specific numbers feel more real than vague claims.</p>
+
+<h4>6. Graduated Commitment</h4>
+<p>The quiz builds commitment through 7 steps. By the time they reach email capture, they've invested 2 minutes of attention. This "foot in the door" makes sharing an email feel like a small additional step, not a big ask.</p>
+
+<h4>7. Value-First CTAs</h4>
+<p>Every CTA offers value before asking for commitment: "Free 30-minute gap analysis," "Free marketing tracking starter kit," or "Free strategy call." The word "free" appears in every CTA at every temperature level.</p>
+
+<h4>8. Temperature-Appropriate Urgency</h4>
+<p>Hot leads get urgency: "Every week without visibility is another week of blind spending." Cold leads get patience: "Your tips don't expire." Matching urgency to readiness prevents pushback.</p>
+</div>
+</div>
+
+<!-- SECTION 6: Customer Segments -->
+<div class="section">
+<div class="section-header" onclick="toggle(this)">
+<div class="left"><div class="num">6</div><h2>Customer Segments Explained</h2></div>
+<span class="arrow">&#9660;</span>
+</div>
+<div class="section-body">
+<h3>Profile Segments (Visibility Score)</h3>
+<table>
+<tr><th>Profile</th><th>Score</th><th>Messaging Strategy</th></tr>
+<tr><td>Flying Blind</td><td>0-30</td><td>Empathetic, non-judgmental. "You're not broken." Focus on how fast things improve once tracking starts.</td></tr>
+<tr><td>Partially Wired</td><td>31-50</td><td>Validating, then upgrading. "You've built a decent foundation." Focus on connecting the dots between tools.</td></tr>
+<tr><td>Getting There</td><td>51-70</td><td>Respectful of work done, focused on efficiency. "You've earned the right to automate." Focus on time savings.</td></tr>
+<tr><td>Dialed In</td><td>71-85</td><td>Peer-to-peer. "You're running a tight ship." Focus on optimization and new channels.</td></tr>
+<tr><td>Machine Mode</td><td>86-100</td><td>Congratulatory, aspirational. "You're in the top 5%." Focus on adding new acquisition channels.</td></tr>
+</table>
+
+<h3>Temperature Segments (Buying Readiness)</h3>
+<table>
+<tr><th>Temperature</th><th>Buying Readiness</th><th>Path</th></tr>
+<tr><td>Hot (80-100)</td><td>Big gaps + urgency + high priority</td><td>Direct CTA to productized package. Fast-track case studies. Scarcity messaging.</td></tr>
+<tr><td>Warm (50-79)</td><td>Some gaps + exploring options</td><td>Strategy call booking. Case studies and social proof. Objection handling.</td></tr>
+<tr><td>Cold (0-49)</td><td>Few gaps or no urgency</td><td>Educational content. Blog links. Long-term nurture. No pressure.</td></tr>
+</table>
+
+<h3>Why Profile and Temperature Are Separate</h3>
+<p>A "Flying Blind" prospect with low maturity but who selects "Not right now" on Q6 would be warm instead of hot. Temperature captures readiness to act. Profile captures marketing maturity. Both are needed for effective follow-up.</p>
+</div>
+</div>
+
+<footer>
+Brothers Automate &bull; Marketing Visibility Quiz &bull; Copy Strategy Document &bull; Simple AI. Smart Results.
+</footer>
+</div>
+
+<script>
+function toggle(header){header.classList.toggle('open');header.nextElementSibling.classList.toggle('open')}
+</script>
+</body>
+</html>

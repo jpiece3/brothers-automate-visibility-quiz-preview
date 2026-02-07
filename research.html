@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Findings | Brothers Automate Marketing Visibility Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563EB;
+      --secondary: #1E3A5F;
+      --accent: #F97316;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --text-secondary: #64748B;
+      --text-muted: #94A3B8;
+      --border: #E2E8F0;
+      --success: #22C55E;
+      --warning: #F59E0B;
+      --error: #EF4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+    .header { text-align: center; margin-bottom: 48px; }
+    .badge { display: inline-block; padding: 4px 12px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); border: 2px solid var(--primary); border-radius: 4px; margin-bottom: 16px; }
+    h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .subtitle { font-size: 1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+    .meta { display: flex; gap: 24px; justify-content: center; margin-top: 16px; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 32px; margin-bottom: 24px; position: relative; }
+    .section::before { content: ''; position: absolute; top: -1px; left: -1px; width: 24px; height: 24px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); border-radius: 8px 0 0 0; }
+    .section h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .section h3 { font-size: 1rem; font-weight: 700; margin: 20px 0 8px; color: var(--secondary); }
+    .section p { color: var(--text-secondary); margin-bottom: 12px; font-size: 0.9375rem; }
+    .section ul { padding-left: 24px; margin-bottom: 12px; }
+    .section li { color: var(--text-secondary); margin-bottom: 6px; font-size: 0.9375rem; }
+    .section li strong { color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.875rem; }
+    th { background: var(--bg); text-align: left; padding: 10px 12px; font-weight: 700; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+    .tag { display: inline-block; padding: 2px 8px; font-size: 0.7rem; font-weight: 600; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .tag-hot { background: #ECFDF5; color: #059669; }
+    .tag-warm { background: #FFFBEB; color: #D97706; }
+    .tag-cold { background: #EFF6FF; color: #2563EB; }
+    .tag-high { background: #ECFDF5; color: #059669; }
+    .tag-medium { background: #FFFBEB; color: #D97706; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
+    .stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 16px; text-align: center; }
+    .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+    .stat-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+    .angle-card { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
+    .angle-card h4 { font-size: 0.9375rem; font-weight: 700; margin-bottom: 4px; }
+    .angle-card .hook { font-style: italic; color: var(--primary); font-weight: 600; margin-bottom: 8px; font-size: 0.9375rem; }
+    .angle-card p { margin-bottom: 4px; font-size: 0.875rem; }
+    .profile-card { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
+    .profile-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .profile-name { font-weight: 700; font-size: 1rem; }
+    .profile-range { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+    .color-swatch { display: inline-block; width: 24px; height: 24px; border-radius: 4px; border: 1px solid var(--border); vertical-align: middle; margin-right: 8px; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-muted); }
+    @media (max-width: 640px) {
+      .stat-grid { grid-template-columns: 1fr; }
+      .meta { flex-direction: column; gap: 8px; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge">Research Report</span>
+      <h1>Brothers Automate Marketing Visibility Quiz</h1>
+      <p class="subtitle">Complete research findings powering the "Is Your Marketing Actually Working?" quiz funnel.</p>
+      <div class="meta">
+        <span>Research Date: Feb 6, 2026</span>
+        <span>Archetype: Scorecard</span>
+        <span>Design: Sharp Mode</span>
+      </div>
+    </div>
+
+    <!-- Business Overview -->
+    <div class="section">
+      <h2>1. Business Overview</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-value">$3,497</div>
+          <div class="stat-label">Core Offer Price</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">7 Days</div>
+          <div class="stat-label">Delivery Timeline</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">26</div>
+          <div class="stat-label">Personalized Emails</div>
+        </div>
+      </div>
+      <p><strong>Business:</strong> Brothers Automate -- founded by James & Brendan, two brothers who ran a food truck for 4.5 years before pivoting to marketing automation.</p>
+      <p><strong>Tagline:</strong> Simple AI. Smart Results.</p>
+      <p><strong>Core Offer:</strong> Quiz-to-Close lead generation system -- done-for-you productized service with lead scoring, temperature routing, and 26 personalized emails.</p>
+      <p><strong>Target Market:</strong> Online coaches, consultants, course creators, and service-based businesses with existing traffic (500+ monthly visitors OR 1,000+ social followers).</p>
+
+      <h3>Key Differentiators</h3>
+      <ul>
+        <li><strong>Operator-built</strong> -- food truck background means they understand the grind</li>
+        <li><strong>$3,497 one-time</strong> vs $10K+/month agency retainers</li>
+        <li><strong>7 days</strong> vs 3-6 week agency timelines</li>
+        <li><strong>Lead scoring (0-100)</strong> with temperature routing (not available from DIY quiz tools)</li>
+        <li><strong>You own everything</strong> -- code, database, leads</li>
+      </ul>
+    </div>
+
+    <!-- Brand Voice -->
+    <div class="section">
+      <h2>2. Brand Voice</h2>
+      <p><strong>Operator-First:</strong> Built by founders who've run a business; speak like peers, not consultants.</p>
+      <p><strong>Casual-Professional:</strong> Contractions yes, corporate jargon no.</p>
+      <p><strong>Confidently Direct:</strong> Specific claims with data, no hedging.</p>
+      <p><strong>Real-Talk Helpful:</strong> Won't oversell; would "rather lose a sale than build something that won't work."</p>
+
+      <h3>Key Phrases</h3>
+      <ul>
+        <li>"Built by operators, for operators"</li>
+        <li>"Your leads should find you while you sleep"</li>
+        <li>"Simple AI. Smart Results."</li>
+        <li>"We build quiz funnels. That's it."</li>
+        <li>"Agency results without agency headaches"</li>
+      </ul>
+    </div>
+
+    <!-- Customer Profiles -->
+    <div class="section">
+      <h2>3. Customer Profiles</h2>
+
+      <div class="profile-card">
+        <div class="profile-header">
+          <span class="profile-name">Flying Blind</span>
+          <span class="profile-range">Score 0-30</span>
+          <span class="tag tag-hot">Hot Lead</span>
+        </div>
+        <p>Revenue: $50K-$200K/year. No systematic marketing tracking. Makes decisions on gut feel. Pipeline lives in their head.</p>
+        <p><em>"I have no idea if my Instagram posts are actually bringing in clients."</em></p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-header">
+          <span class="profile-name">Partially Wired</span>
+          <span class="profile-range">Score 31-50</span>
+          <span class="tag tag-hot">Hot/Warm</span>
+        </div>
+        <p>Revenue: $100K-$500K/year. Has some tracking (UTMs, basic GA). Knows ad spend but not CPL by channel. "I track some things but I know I'm missing a lot."</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-header">
+          <span class="profile-name">Getting There</span>
+          <span class="profile-range">Score 51-70</span>
+          <span class="tag tag-warm">Warm</span>
+        </div>
+        <p>Revenue: $200K-$1M/year. Good tracking foundation. CRM with pipeline stages. Reports are manual (weekly spreadsheet compilations). Follow-up is decent (24-48h).</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-header">
+          <span class="profile-name">Dialed In</span>
+          <span class="profile-range">Score 71-85</span>
+          <span class="tag tag-warm">Warm/Cold</span>
+        </div>
+        <p>Revenue: $500K-$2M/year. Strong systems. Tracks CPA across most channels. Automated sequences. Pipeline reviews weekly. Follow-up within 4 hours.</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-header">
+          <span class="profile-name">Machine Mode</span>
+          <span class="profile-range">Score 86-100</span>
+          <span class="tag tag-cold">Cold</span>
+        </div>
+        <p>Revenue: $1M+/year. Fully automated lead scoring, routing, and follow-up. Real-time dashboards. AI-powered forecasting. Multi-touch attribution.</p>
+      </div>
+    </div>
+
+    <!-- Psychological Angles -->
+    <div class="section">
+      <h2>4. Psychological Angles</h2>
+
+      <div class="angle-card">
+        <h4>Angle 1: The Accountability Gap</h4>
+        <p class="hook">"You track your calories, your steps, your sleep -- but not your marketing spend?"</p>
+        <p>Creates cognitive dissonance. People who track personal metrics feel embarrassed they don't track business metrics.</p>
+        <p><strong>Best for:</strong> Social media ads, quiz landing page above-fold</p>
+      </div>
+
+      <div class="angle-card">
+        <h4>Angle 2: The Competitor Advantage</h4>
+        <p class="hook">"Your competitors know exactly which marketing dollar makes them money. You're still guessing."</p>
+        <p>Fear of being left behind. Competitors with tracking have an unfair advantage.</p>
+        <p><strong>Best for:</strong> Email subject lines, retargeting ads</p>
+      </div>
+
+      <div class="angle-card">
+        <h4>Angle 3: The Invisible Revenue</h4>
+        <p class="hook">"There's $127K hiding in your business. Most owners never find it."</p>
+        <p>Specific dollar amount grabs attention. "Hiding" implies it's already there -- they just need to uncover it.</p>
+        <p><strong>Best for:</strong> Quiz hero headline, paid ad hook</p>
+      </div>
+
+      <div class="angle-card">
+        <h4>Angle 4: The Dangerous Middle</h4>
+        <p class="hook">"Half-tracked marketing is worse than no tracking -- it creates false confidence."</p>
+        <p>Targets "Partially Wired" segment. Disrupts false comfort and creates urgency.</p>
+        <p><strong>Best for:</strong> Blog content, email sequences</p>
+      </div>
+
+      <div class="angle-card">
+        <h4>Angle 5: The Time-Back Angle</h4>
+        <p class="hook">"What if your marketing dashboard updated itself -- so you never had to build another spreadsheet report?"</p>
+        <p>Automation = time freedom. SMBs spend 5-10 hours/month manually assembling reports.</p>
+        <p><strong>Best for:</strong> "Getting There" and "Dialed In" profiles</p>
+      </div>
+
+      <div class="angle-card">
+        <h4>Angle 6: The Revenue Leak</h4>
+        <p class="hook">"Every day without proper tracking is another day revenue leaks through the cracks."</p>
+        <p>"Leak" implies something fixable -- not a broken business, just a plumbing problem.</p>
+        <p><strong>Best for:</strong> Urgency-focused CTAs, ad copy</p>
+      </div>
+
+      <div class="angle-card">
+        <h4>Angle 7: The "Gut Feel vs. Data" Angle</h4>
+        <p class="hook">"Running your marketing on gut feel is like driving at night with no headlights."</p>
+        <p>Vivid metaphor makes the abstract problem tangible.</p>
+        <p><strong>Best for:</strong> Quiz intro page, cold email opener</p>
+      </div>
+    </div>
+
+    <!-- SEO Keywords -->
+    <div class="section">
+      <h2>5. SEO Keywords (Top 10)</h2>
+      <table>
+        <thead>
+          <tr><th>Keyword</th><th>Volume/mo</th><th>KD</th><th>Opportunity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>marketing analytics</td><td>3,600</td><td>19</td><td><span class="tag tag-high">HIGH</span></td></tr>
+          <tr><td>marketing ROI</td><td>1,600</td><td>43</td><td><span class="tag tag-medium">MEDIUM</span></td></tr>
+          <tr><td>marketing analytics tools</td><td>1,300</td><td>31</td><td><span class="tag tag-high">HIGH</span></td></tr>
+          <tr><td>marketing dashboard</td><td>1,000</td><td>24</td><td><span class="tag tag-high">HIGH</span></td></tr>
+          <tr><td>marketing attribution model</td><td>880</td><td>33</td><td><span class="tag tag-high">HIGH</span></td></tr>
+          <tr><td>cost per lead</td><td>590</td><td>17</td><td><span class="tag tag-high">HIGH</span></td></tr>
+          <tr><td>marketing ROI calculator</td><td>590</td><td>11</td><td><span class="tag tag-high">HIGH</span></td></tr>
+          <tr><td>marketing automation small business</td><td>480</td><td>16</td><td><span class="tag tag-high">HIGH</span></td></tr>
+          <tr><td>marketing visibility</td><td>90</td><td>23</td><td><span class="tag tag-high">CRITICAL</span></td></tr>
+          <tr><td>marketing kpi dashboard</td><td>210</td><td>3</td><td><span class="tag tag-high">CRITICAL</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Market Stats -->
+    <div class="section">
+      <h2>6. Market Statistics</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-value">78%</div>
+          <div class="stat-label">Businesses Losing Customers<br>Due to No Tracking</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">$127K</div>
+          <div class="stat-label">Avg Revenue Lost/Year<br>From Missed Follow-ups</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">18%</div>
+          <div class="stat-label">More Revenue With<br>Defined Sales Process</div>
+        </div>
+      </div>
+      <p><strong>Source:</strong> Salesforce 2026, Outreach.io 2026, Aurora Nexus case studies</p>
+
+      <h3>Market Opportunity</h3>
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Estimate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ideal prospects in US</td><td>300K-500K</td></tr>
+          <tr><td>Expected quiz completion rate</td><td>60-75%</td></tr>
+          <tr><td>Hot leads (80-100)</td><td>10-15% of completions</td></tr>
+          <tr><td>Revenue per 1,000 completions</td><td>$35K-$52K</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Competitive Landscape -->
+    <div class="section">
+      <h2>7. Competitive Landscape</h2>
+      <table>
+        <thead>
+          <tr><th>Dimension</th><th>Brothers Automate</th><th>ScoreApp</th><th>Interact</th><th>Typeform</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Model</td><td><strong>Done-for-you</strong></td><td>DIY SaaS</td><td>DIY SaaS</td><td>DIY SaaS</td></tr>
+          <tr><td>Price</td><td><strong>$3,497 one-time</strong></td><td>$32/mo+</td><td>$39/mo+</td><td>$25/mo+</td></tr>
+          <tr><td>Setup Time</td><td><strong>7 days (they do it)</strong></td><td>Hours-weeks</td><td>Hours-weeks</td><td>Hours</td></tr>
+          <tr><td>Includes Strategy</td><td><strong>Yes</strong></td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><td>Email Automation</td><td><strong>26 personalized</strong></td><td>Basic</td><td>Basic</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Visual Identity -->
+    <div class="section">
+      <h2>8. Visual Identity</h2>
+      <h3>Color Palette</h3>
+      <table>
+        <thead>
+          <tr><th>Role</th><th>Color</th><th>Hex</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Primary</td><td><span class="color-swatch" style="background:#2563EB;"></span>Electric Blue</td><td>#2563EB</td></tr>
+          <tr><td>Secondary</td><td><span class="color-swatch" style="background:#1E3A5F;"></span>Deep Navy</td><td>#1E3A5F</td></tr>
+          <tr><td>Accent</td><td><span class="color-swatch" style="background:#F97316;"></span>Energetic Orange</td><td>#F97316</td></tr>
+          <tr><td>Hot Temp</td><td><span class="color-swatch" style="background:#10B981;"></span>Emerald</td><td>#10B981</td></tr>
+          <tr><td>Warm Temp</td><td><span class="color-swatch" style="background:#F59E0B;"></span>Amber</td><td>#F59E0B</td></tr>
+          <tr><td>Cold Temp</td><td><span class="color-swatch" style="background:#3B82F6;"></span>Blue</td><td>#3B82F6</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Design Mode: Sharp</h3>
+      <ul>
+        <li>Border radius: 0-6px (angular with subtle softening)</li>
+        <li>Surface treatment: Borders, outlined cards, corner accents</li>
+        <li>Decorative: Orange corner accent lines, subtle grid patterns</li>
+        <li>Typography: Inter (400-800 weights)</li>
+        <li>Motion: Precise cubic-bezier, no bounce/overshoot</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <p>Research compiled from brothersautomate.com, brand-voice.md, Tavily market research, DataForSEO keyword data (32 keywords), and competitor analysis (6 domains).</p>
+      <p style="margin-top: 8px;">Brothers Automate | Simple AI. Smart Results.</p>
+    </div>
+  </div>
+</body>
+</html>

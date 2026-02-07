@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Scripts | Brothers Automate Marketing Visibility Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #F8FAFC;
+            color: #1E293B;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #2563EB; text-decoration: none; font-size: 14px; font-weight: 500; padding: 20px 0;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .back-link svg { width: 16px; height: 16px; }
+        .page-header {
+            background: linear-gradient(135deg, #1E3A5F 0%, #0F2440 100%);
+            color: #FFFFFF; padding: 48px 24px; margin-bottom: 40px;
+            position: relative; overflow: hidden;
+        }
+        .page-header::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(90deg, rgba(37,99,235,0.03) 0px, rgba(37,99,235,0.03) 1px, transparent 1px, transparent 60px),
+            repeating-linear-gradient(0deg, rgba(37,99,235,0.03) 0px, rgba(37,99,235,0.03) 1px, transparent 1px, transparent 60px);
+            pointer-events: none;
+        }
+        .page-header .container { position: relative; }
+        .page-badge {
+            display: inline-block; background: rgba(249,115,22,0.15); color: #F97316;
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px;
+            padding: 5px 12px; border-radius: 4px; margin-bottom: 16px;
+            border: 1px solid rgba(249,115,22,0.3);
+        }
+        .page-header h1 { font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+        .page-header p { color: rgba(255,255,255,0.7); font-size: 16px; }
+
+        .section { margin-bottom: 48px; }
+        .section-label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.5px; color: #F97316; margin-bottom: 8px;
+        }
+        .section h2 { font-size: 22px; font-weight: 700; color: #1E3A5F; margin-bottom: 16px; }
+        .section h3 { font-size: 17px; font-weight: 600; color: #1E3A5F; margin-bottom: 12px; margin-top: 24px; }
+        .section p { font-size: 15px; color: #1E293B; line-height: 1.7; }
+
+        /* Temperature badges */
+        .temp-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 13px; font-weight: 600; padding: 6px 14px;
+            border-radius: 4px; margin-bottom: 8px;
+        }
+        .temp-hot { background: #FEE2E2; color: #DC2626; }
+        .temp-warm { background: #FEF3C7; color: #B45309; }
+        .temp-cold { background: #EFF6FF; color: #3B82F6; }
+        .temp-dot {
+            width: 8px; height: 8px; border-radius: 2px;
+        }
+        .dot-hot { background: #DC2626; }
+        .dot-warm { background: #F59E0B; }
+        .dot-cold { background: #3B82F6; }
+
+        /* Script blocks */
+        .script-block {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 4px;
+            margin-bottom: 16px; overflow: hidden;
+        }
+        .script-header {
+            background: #F8FAFC; border-bottom: 1px solid #E2E8F0;
+            padding: 14px 20px; display: flex; align-items: center; gap: 10px;
+        }
+        .script-header h4 { font-size: 14px; font-weight: 600; color: #1E3A5F; }
+        .script-body { padding: 20px; }
+        .script-body p { font-size: 14px; margin-bottom: 12px; }
+        .script-body p:last-child { margin-bottom: 0; }
+
+        /* Dialogue format */
+        .dialogue { margin: 12px 0; }
+        .dialogue-line {
+            display: flex; gap: 12px; margin-bottom: 12px;
+            font-size: 14px; line-height: 1.6;
+        }
+        .dialogue-label {
+            font-weight: 600; color: #2563EB; white-space: nowrap;
+            min-width: 40px; flex-shrink: 0;
+        }
+        .dialogue-label.prospect { color: #64748B; }
+        .dialogue-text { color: #1E293B; }
+
+        /* Objection cards */
+        .objection-grid { display: grid; gap: 12px; margin: 16px 0; }
+        .objection-card {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 4px;
+            padding: 20px;
+        }
+        .objection-card .objection {
+            font-size: 14px; font-weight: 600; color: #DC2626;
+            margin-bottom: 10px; padding-left: 16px;
+            border-left: 3px solid #DC2626;
+        }
+        .objection-card .response {
+            font-size: 14px; color: #1E293B; line-height: 1.6;
+            padding-left: 16px; border-left: 3px solid #2563EB;
+        }
+
+        /* DM Templates */
+        .dm-card {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 4px;
+            padding: 20px; margin-bottom: 12px;
+        }
+        .dm-platform {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.8px; color: #64748B; margin-bottom: 8px;
+        }
+        .dm-message {
+            font-size: 14px; color: #1E293B; line-height: 1.6;
+            background: #F8FAFC; padding: 14px 16px; border-radius: 4px;
+            border-left: 3px solid #2563EB; white-space: pre-line;
+        }
+
+        /* Email template */
+        .email-template {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 4px;
+            margin-bottom: 12px; overflow: hidden;
+        }
+        .email-subject {
+            background: #F8FAFC; border-bottom: 1px solid #E2E8F0;
+            padding: 12px 20px; font-size: 13px;
+        }
+        .email-subject strong { color: #1E3A5F; }
+        .email-body {
+            padding: 20px; font-size: 14px; color: #1E293B;
+            line-height: 1.6; white-space: pre-line;
+        }
+
+        .divider { height: 1px; background: #E2E8F0; margin: 32px 0; }
+
+        /* Follow-up timeline */
+        .timeline { margin: 16px 0; }
+        .timeline-item {
+            display: flex; gap: 16px; padding: 12px 0;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-day {
+            font-size: 12px; font-weight: 600; color: #2563EB;
+            min-width: 60px; flex-shrink: 0;
+            background: #F0F4FF; padding: 4px 8px; border-radius: 3px;
+            text-align: center; height: fit-content;
+        }
+        .timeline-action {
+            font-size: 14px; color: #1E293B;
+        }
+        .timeline-action strong { color: #1E3A5F; }
+
+        .footer {
+            background: #1E3A5F; color: rgba(255,255,255,0.7);
+            text-align: center; padding: 32px 24px; margin-top: 48px;
+        }
+        .footer-brand { font-size: 15px; font-weight: 600; color: #FFFFFF; }
+        .footer-tagline { font-size: 13px; color: #F97316; font-weight: 500; margin-top: 2px; }
+
+        @media (max-width: 640px) {
+            .page-header { padding: 36px 20px; }
+            .page-header h1 { font-size: 24px; }
+            .dialogue-line { flex-direction: column; gap: 2px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-header">
+    <div class="container">
+        <a href="index.html" class="back-link" style="color: rgba(255,255,255,0.6);">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12L6 8l4-4"/></svg>
+            Back to Preview Hub
+        </a>
+        <div class="page-badge">Strategy</div>
+        <h1>Sales Scripts</h1>
+        <p>Conversation frameworks for hot, warm, and cold leads with objection handling and templates.</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- ============ HOT LEADS ============ -->
+    <div class="section">
+        <div class="section-label">Score 80-100</div>
+        <h2>Hot Leads: Direct Close Framework</h2>
+        <span class="temp-badge temp-hot"><span class="temp-dot dot-hot"></span> Hot (Score 80-100)</span>
+        <p style="margin-top: 12px;">These leads have major visibility gaps, know it, and are ready to invest. They told you so in Q6 ("Yes, let's do this"). Move directly to a call and close within the week. Don't over-educate -- they already feel the pain.</p>
+
+        <h3>Discovery Call Script</h3>
+        <div class="script-block">
+            <div class="script-header"><h4>Opening (First 2 Minutes)</h4></div>
+            <div class="script-body">
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">You:</span>
+                        <span class="dialogue-text">"Hey [Name], thanks for booking this. I've got your marketing visibility scorecard pulled up. You scored [X]/100, which puts you in [profile name]. Before I walk through what I see, can you tell me -- what made you book this call? What's the thing that's bugging you most about your marketing right now?"</span>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#64748B;"><strong>Why this works:</strong> Let them articulate the pain in their own words. Their language becomes your selling language. Don't lead with your pitch -- lead with their frustration.</p>
+            </div>
+        </div>
+
+        <div class="script-block">
+            <div class="script-header"><h4>Key Discovery Questions</h4></div>
+            <div class="script-body">
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">1.</span>
+                        <span class="dialogue-text">"When you look at your marketing spend this month, can you tell me which channel produced the most revenue? Not leads -- revenue."</span>
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">2.</span>
+                        <span class="dialogue-text">"What happens when a new lead comes in right now? Walk me through the first 24 hours."</span>
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">3.</span>
+                        <span class="dialogue-text">"You said you're spending [X] on marketing. If you could see exactly which dollars are working and which aren't, what would you do differently?"</span>
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">4.</span>
+                        <span class="dialogue-text">"Have you tried to fix this yourself? What happened?"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="script-block">
+            <div class="script-header"><h4>Transition to Offer</h4></div>
+            <div class="script-body">
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">You:</span>
+                        <span class="dialogue-text">"Based on what you've told me and what your scorecard shows, here's what I'd build for you. A Marketing Visibility System that does three things: tracks where every lead comes from, scores and routes them automatically, and gives you a live dashboard so you never have to build another spreadsheet report. We do it in 7 days. You own everything -- the code, the data, the database. It's $3,497, one-time. No monthly fees. Want me to walk you through exactly how it would work for [their business]?"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3>Objection Handling</h3>
+        <div class="objection-grid">
+            <div class="objection-card">
+                <div class="objection">"That's more than I expected to spend."</div>
+                <div class="response">"I get it. Let me put it in context. You told me you're spending [X] on marketing every month. If even 20% of that is going to the wrong channels -- which your score of [X]/100 strongly suggests -- that's [Y] per month in wasted spend. Over 6 months, that's [Z]. The $3,497 pays for itself if it helps you reallocate even a fraction of that. And unlike a monthly tool, this is a one-time investment. You own it forever."</div>
+            </div>
+            <div class="objection-card">
+                <div class="objection">"I need to think about it."</div>
+                <div class="response">"Totally fair. Can I ask -- what specifically do you need to think through? Is it the investment, the timing, or whether this is the right approach? I'd rather address the real question now than have you go back and forth on your own."</div>
+            </div>
+            <div class="objection-card">
+                <div class="objection">"Can't I just do this myself?"</div>
+                <div class="response">"You absolutely could. The question is whether you will. You mentioned spending [X] hours on manual reporting already. Setting up proper tracking, lead scoring, automated sequences, and a real-time dashboard? That's 40-60 hours of work. At your effective hourly rate, you're paying more to DIY it than to have us build it in 7 days. Plus it'll take you months instead of a week."</div>
+            </div>
+            <div class="objection-card">
+                <div class="objection">"Not the right time."</div>
+                <div class="response">"I hear that a lot. Honest question: every week without proper tracking is another week of blind spending. You can't get that data back. The leads that came in this month without source tracking? Those attribution gaps are gone forever. If not now, when does it become urgent enough? Usually it's after a particularly painful month of not knowing what worked."</div>
+            </div>
+        </div>
+
+        <h3>Follow-Up Sequence (Hot Leads)</h3>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-day">Day 0</span>
+                <div class="timeline-action"><strong>Same day:</strong> Send recap email with scorecard highlights, what you discussed, and calendar link to book build kickoff.</div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-day">Day 2</span>
+                <div class="timeline-action"><strong>Check-in:</strong> "Any questions since our call? Happy to clarify anything."</div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-day">Day 5</span>
+                <div class="timeline-action"><strong>Value add:</strong> Share a relevant case study or data point. "Thought of you when I saw this."</div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-day">Day 7</span>
+                <div class="timeline-action"><strong>Final touch:</strong> "Just checking -- is this still a priority this quarter? No pressure either way."</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============ WARM LEADS ============ -->
+    <div class="section">
+        <div class="section-label">Score 50-79</div>
+        <h2>Warm Leads: Discovery + Gap Analysis</h2>
+        <span class="temp-badge temp-warm"><span class="temp-dot dot-warm"></span> Warm (Score 50-79)</span>
+        <p style="margin-top: 12px;">These leads have some tracking in place but know there are gaps. They're researching solutions but not yet committed. The goal is to move them from "interested" to "ready" through a consultative gap analysis conversation.</p>
+
+        <h3>Discovery Call Script</h3>
+        <div class="script-block">
+            <div class="script-header"><h4>Opening (First 2 Minutes)</h4></div>
+            <div class="script-body">
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">You:</span>
+                        <span class="dialogue-text">"Hey [Name], thanks for taking the time. I saw you took our marketing visibility audit and scored [X]/100 -- that puts you in the [profile name] category. You've clearly got some good stuff in place. I'm curious though -- when you saw your results, was there anything that surprised you?"</span>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#64748B;"><strong>Why this works:</strong> Acknowledges what they've built (validates), then opens the door for them to reveal their gaps. Warm leads need to feel respected for their effort before they'll admit what's missing.</p>
+            </div>
+        </div>
+
+        <div class="script-block">
+            <div class="script-header"><h4>Gap Analysis Framework</h4></div>
+            <div class="script-body">
+                <p>Walk through their radar chart dimensions one by one. For each gap:</p>
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">1.</span>
+                        <span class="dialogue-text"><strong>Name the gap:</strong> "Your lead source tracking scored [X]. That means you're tracking some channels but have blind spots in others."</span>
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">2.</span>
+                        <span class="dialogue-text"><strong>Quantify the cost:</strong> "Based on what you've told me, those blind spots are probably costing you [estimated amount] in misallocated spend."</span>
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">3.</span>
+                        <span class="dialogue-text"><strong>Paint the alternative:</strong> "If you could see every lead's source, you'd know exactly which channels to double down on and which to cut."</span>
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">4.</span>
+                        <span class="dialogue-text"><strong>Ask their priority:</strong> "On a scale of 1-10, how important is fixing this particular gap?"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="script-block">
+            <div class="script-header"><h4>Nurture-to-Close Bridge</h4></div>
+            <div class="script-body">
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">You:</span>
+                        <span class="dialogue-text">"Here's what I'd recommend. You've got a solid foundation. The gaps we identified today -- [gap 1], [gap 2], [gap 3] -- are exactly what our Marketing Visibility System is designed to fix. We could have this running for you in 7 days. But I don't want to push you into something before you're ready. Let me send you a case study of someone in a similar situation. Look it over, and if it resonates, let's schedule a follow-up to talk specifics. Sound fair?"</span>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#64748B;"><strong>Why this works:</strong> No pressure close. Gives them homework (case study) that does the selling for you. Sets up a natural second conversation.</p>
+            </div>
+        </div>
+
+        <h3>Follow-Up Sequence (Warm Leads)</h3>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-day">Day 0</span>
+                <div class="timeline-action"><strong>Post-call:</strong> Send gap analysis recap email + case study link.</div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-day">Day 3</span>
+                <div class="timeline-action"><strong>Value add:</strong> "Saw this article on [their specific gap]. Thought it might be useful."</div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-day">Day 7</span>
+                <div class="timeline-action"><strong>Check-in:</strong> "Did you get a chance to look at that case study? Any questions?"</div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-day">Day 14</span>
+                <div class="timeline-action"><strong>Soft ask:</strong> "We're opening up build slots for [next month]. If this is something you want to do this quarter, now's a good time to lock in."</div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-day">Day 21</span>
+                <div class="timeline-action"><strong>Final touch:</strong> "Not going to keep following up -- just want you to know we're here when you're ready."</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============ COLD LEADS ============ -->
+    <div class="section">
+        <div class="section-label">Score 0-49</div>
+        <h2>Cold Leads: Educational Long Game</h2>
+        <span class="temp-badge temp-cold"><span class="temp-dot dot-cold"></span> Cold (Score 0-49)</span>
+        <p style="margin-top: 12px;">These leads may not realize they have a problem yet. They took the quiz out of curiosity, not urgency. The approach is educational: build trust over time, demonstrate expertise, and let them self-select when they're ready. Do not pitch on the first interaction.</p>
+
+        <h3>Educational Approach Script</h3>
+        <div class="script-block">
+            <div class="script-header"><h4>If They Reply to an Email</h4></div>
+            <div class="script-body">
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">You:</span>
+                        <span class="dialogue-text">"Hey [Name], glad the audit was useful. You asked about [their question]. Here's how I'd think about it: [answer their question with genuine value]. If you want to dive deeper, I'm happy to hop on a quick 15-minute call -- no pitch, just to answer your questions and point you in the right direction."</span>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#64748B;"><strong>Key principle:</strong> Give away real value. Answer their question fully. Don't gate useful information behind a sales call. The generosity builds trust that converts later.</p>
+            </div>
+        </div>
+
+        <div class="script-block">
+            <div class="script-header"><h4>Value-Add Touchpoints</h4></div>
+            <div class="script-body">
+                <p>For cold leads, focus on providing ungated value that demonstrates expertise. These touchpoints should feel helpful, not salesy.</p>
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">1.</span>
+                        <span class="dialogue-text"><strong>Blog content:</strong> Share relevant articles from brothersautomate.com that address their specific gaps.</span>
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">2.</span>
+                        <span class="dialogue-text"><strong>Quick tip videos:</strong> 60-second Loom showing one specific tracking setup (e.g., "How to add UTM parameters in 2 minutes").</span>
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">3.</span>
+                        <span class="dialogue-text"><strong>Template shares:</strong> Google Sheet template for tracking leads by source. Free, no email wall.</span>
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">4.</span>
+                        <span class="dialogue-text"><strong>Industry insights:</strong> Share relevant stats or trends with a brief personal take.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="script-block">
+            <div class="script-header"><h4>Handling "Not Right Now"</h4></div>
+            <div class="script-body">
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="dialogue-label">You:</span>
+                        <span class="dialogue-text">"Totally understand. No rush on this. Your scorecard and tips aren't going anywhere. I'll send you a useful article or two over the next few weeks -- stuff you can use whether you ever work with us or not. And if anything changes or a question comes up, just reply to any email. We're always around."</span>
+                    </div>
+                </div>
+                <p style="font-size:13px; color:#64748B;"><strong>Why this works:</strong> Zero pressure. Positions you as a helpful resource, not a salesperson. Cold leads that convert later are often the highest-LTV clients because the trust was built authentically.</p>
+            </div>
+        </div>
+
+        <h3>Long-Game Nurture Strategy</h3>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-day">Week 1-4</span>
+                <div class="timeline-action"><strong>Email sequence:</strong> 7 educational emails delivered automatically (Cold Nurture sequence).</div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-day">Month 2</span>
+                <div class="timeline-action"><strong>Re-engagement:</strong> 3 emails -- check-in, new resource, value recap.</div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-day">Month 3+</span>
+                <div class="timeline-action"><strong>Monthly touchpoint:</strong> One useful piece of content per month (blog post, case study, industry stat). No pitch.</div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-day">Trigger</span>
+                <div class="timeline-action"><strong>Re-engagement signal:</strong> If they open 3+ emails in a week or revisit the quiz results page, flag for manual outreach.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============ DM TEMPLATES ============ -->
+    <div class="section">
+        <div class="section-label">Direct Messages</div>
+        <h2>DM Templates</h2>
+        <p style="margin-bottom: 20px;">Templates for reaching out to quiz leads on LinkedIn and Instagram. Adapt tone to platform norms.</p>
+
+        <h3>LinkedIn DM Templates</h3>
+
+        <div class="dm-card">
+            <div class="dm-platform">LinkedIn -- Hot Lead Follow-Up</div>
+            <div class="dm-message">Hey [Name], saw you took our marketing visibility audit and scored [X]/100. That puts you in the [profile] category.
+
+Based on your answers, it looks like [specific gap from their results] is the biggest opportunity. We see that pattern a lot with [their industry/role].
+
+Would a 30-minute call make sense? I'd walk through your scorecard and show you exactly what we'd fix first. No pitch if it's not a fit.
+
+Happy to send my calendar link if you're interested.</div>
+        </div>
+
+        <div class="dm-card">
+            <div class="dm-platform">LinkedIn -- Warm Lead Value-Add</div>
+            <div class="dm-message">Hey [Name], thanks for taking the marketing visibility audit. Your score of [X]/100 shows you've got solid infrastructure in place.
+
+I noticed your radar chart had a gap in [specific dimension]. Here's a quick resource that might help: [blog link or quick tip].
+
+If you want to dig deeper into your results, I'm happy to do a quick 15-minute walkthrough. No strings attached.</div>
+        </div>
+
+        <div class="dm-card">
+            <div class="dm-platform">LinkedIn -- Cold Outreach (Quiz as Value-First Opener)</div>
+            <div class="dm-message">Hey [Name], I noticed we're both in the [industry/niche] space.
+
+Quick question: can you tell which of your marketing channels produces the most revenue? (Not leads -- actual revenue.)
+
+Most business owners we talk to can't. We built a free 2-minute audit that scores your marketing visibility. No signup required to start. Thought it might be interesting for you.
+
+[quiz link]
+
+No pitch behind it. Just a useful tool.</div>
+        </div>
+
+        <h3>Instagram DM Templates</h3>
+
+        <div class="dm-card">
+            <div class="dm-platform">Instagram -- Hot Lead Follow-Up</div>
+            <div class="dm-message">Hey [Name]! Thanks for taking the marketing audit. Your score was [X]/100, which is actually really useful data.
+
+I can see some specific gaps that are probably costing you more than you realize. Want me to walk you through it? I can do a quick 15-min call or even just voice note the highlights.
+
+Totally up to you. Just don't want you to miss the insights.</div>
+        </div>
+
+        <div class="dm-card">
+            <div class="dm-platform">Instagram -- Quiz Promotion to Followers</div>
+            <div class="dm-message">Hey! Quick one -- we just launched a free 2-minute marketing audit. You answer 7 questions and get a personalized scorecard with a radar chart of your strengths and gaps.
+
+500+ businesses have taken it. Average score is 42/100. Thought it might be interesting for you given what you're building.
+
+Link is in our bio. No catch.</div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============ EMAIL FOLLOW-UP TEMPLATES ============ -->
+    <div class="section">
+        <div class="section-label">Email Templates</div>
+        <h2>Manual Email Follow-Ups by Temperature</h2>
+        <p style="margin-bottom: 20px;">These are for manual, 1:1 emails outside the automated sequences. Use when a lead replies, engages, or is flagged by the analytics dashboard.</p>
+
+        <h3>Hot Lead Email</h3>
+        <div class="email-template">
+            <div class="email-subject"><strong>Subject:</strong> Re: your scorecard</div>
+            <div class="email-body">Hey [Name],
+
+Thanks for booking a call (or: thanks for replying). I've been looking at your scorecard more closely.
+
+Three things jumped out:
+
+1. Your [dimension] score suggests [specific gap]. That's where most of the revenue leak is for businesses like yours.
+
+2. You mentioned [something from their quiz answers or conversation]. That tells me [insight].
+
+3. The quickest win would be [specific fix]. We could have that running in the first 2 days of the build.
+
+I'll walk through all of this on our call [date/time]. If you want to prep, just review your scorecard -- I'll have my analysis ready.
+
+Talk soon,
+James from Brothers Automate</div>
+        </div>
+
+        <h3>Warm Lead Email</h3>
+        <div class="email-template">
+            <div class="email-subject"><strong>Subject:</strong> Thought this might be relevant</div>
+            <div class="email-body">Hey [Name],
+
+I was working on a project today and thought of your scorecard.
+
+You scored [X]/100 with a gap in [specific dimension]. Here's something that might help: [specific resource, blog link, or quick tip].
+
+No pitch. Just useful. If you want to dig into your results more, I'm happy to do a quick call anytime.
+
+James from Brothers Automate</div>
+        </div>
+
+        <h3>Cold Lead Email</h3>
+        <div class="email-template">
+            <div class="email-subject"><strong>Subject:</strong> Quick tip from your audit</div>
+            <div class="email-body">Hey [Name],
+
+Hope the marketing audit was useful. Here's one thing you can do this week based on your results:
+
+[Specific, actionable tip based on their lowest radar dimension. No more than 2 sentences.]
+
+That alone will give you more visibility than most businesses have. And it takes about 15 minutes.
+
+If you try it and want to talk about next steps, I'm around.
+
+James from Brothers Automate</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <div class="footer-brand">Brothers Automate</div>
+    <div class="footer-tagline">Simple AI. Smart Results.</div>
+</div>
+
+</body>
+</html>

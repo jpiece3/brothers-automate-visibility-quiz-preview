@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Strategy | Brothers Automate Marketing Visibility Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #F8FAFC;
+            color: #1E293B;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #2563EB; text-decoration: none; font-size: 14px; font-weight: 500; padding: 20px 0;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .back-link svg { width: 16px; height: 16px; }
+        .page-header {
+            background: linear-gradient(135deg, #1E3A5F 0%, #0F2440 100%);
+            color: #FFFFFF; padding: 48px 24px; margin-bottom: 40px;
+            position: relative; overflow: hidden;
+        }
+        .page-header::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(90deg, rgba(37,99,235,0.03) 0px, rgba(37,99,235,0.03) 1px, transparent 1px, transparent 60px),
+            repeating-linear-gradient(0deg, rgba(37,99,235,0.03) 0px, rgba(37,99,235,0.03) 1px, transparent 1px, transparent 60px);
+            pointer-events: none;
+        }
+        .page-header .container { position: relative; }
+        .page-badge {
+            display: inline-block; background: rgba(249,115,22,0.15); color: #F97316;
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px;
+            padding: 5px 12px; border-radius: 4px; margin-bottom: 16px;
+            border: 1px solid rgba(249,115,22,0.3);
+        }
+        .page-header h1 { font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+        .page-header p { color: rgba(255,255,255,0.7); font-size: 16px; }
+
+        .section { margin-bottom: 48px; }
+        .section-label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.5px; color: #F97316; margin-bottom: 8px;
+        }
+        .section h2 { font-size: 22px; font-weight: 700; color: #1E3A5F; margin-bottom: 16px; }
+        .section h3 { font-size: 17px; font-weight: 600; color: #1E3A5F; margin-bottom: 12px; margin-top: 24px; }
+        .section p { font-size: 15px; color: #1E293B; line-height: 1.7; }
+
+        /* Ad Cards */
+        .ad-card {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 4px;
+            padding: 24px; margin-bottom: 16px;
+        }
+        .ad-card-header {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+        }
+        .ad-card-num {
+            display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; background: #2563EB; color: #FFFFFF;
+            font-size: 13px; font-weight: 700; border-radius: 4px; flex-shrink: 0;
+        }
+        .ad-card-title { font-size: 15px; font-weight: 600; color: #1E3A5F; }
+        .ad-card-angle {
+            font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px;
+            padding: 3px 8px; border-radius: 3px; margin-left: auto;
+        }
+        .angle-fear { background: #FEE2E2; color: #DC2626; }
+        .angle-curiosity { background: #FEF3C7; color: #B45309; }
+        .angle-value { background: #F0FDF4; color: #16A34A; }
+        .angle-authority { background: #FAF5FF; color: #9333EA; }
+        .angle-competitive { background: #FFF7ED; color: #EA580C; }
+
+        .ad-field { margin-bottom: 12px; }
+        .ad-field-label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.8px; color: #64748B; margin-bottom: 4px;
+        }
+        .ad-field-value {
+            font-size: 14px; color: #1E293B; line-height: 1.6;
+            background: #F8FAFC; padding: 10px 14px; border-radius: 4px;
+            border-left: 3px solid #2563EB;
+        }
+        .ad-field-value.accent-border { border-left-color: #F97316; }
+        .char-count {
+            font-size: 11px; color: #94A3B8; margin-left: 8px; font-weight: 400;
+        }
+
+        /* Keywords/targeting */
+        .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .tag-item {
+            font-size: 12px; font-weight: 500; padding: 4px 10px;
+            border-radius: 3px; background: #F0F4FF; color: #2563EB;
+        }
+
+        /* Platform badges */
+        .platform-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 13px; font-weight: 600; color: #1E3A5F;
+            padding: 6px 14px; background: #F0F4FF; border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        /* Metrics table */
+        .metrics-table {
+            width: 100%; border-collapse: collapse;
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 4px;
+            overflow: hidden; margin-top: 16px;
+        }
+        .metrics-table th {
+            background: #1E3A5F; color: #FFFFFF; font-size: 12px;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px;
+            padding: 12px 16px; text-align: left;
+        }
+        .metrics-table td {
+            padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #E2E8F0;
+        }
+        .metrics-table tr:last-child td { border-bottom: none; }
+        .metrics-table tr:nth-child(even) { background: #F8FAFC; }
+
+        /* Phase cards */
+        .phase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+        .phase-card {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 4px; padding: 20px;
+        }
+        .phase-card .phase-num {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1px; color: #F97316; margin-bottom: 8px;
+        }
+        .phase-card h4 { font-size: 14px; font-weight: 600; color: #1E3A5F; margin-bottom: 8px; }
+        .phase-card p { font-size: 13px; color: #64748B; line-height: 1.5; }
+        .phase-card ul {
+            list-style: none; padding: 0; margin-top: 8px;
+        }
+        .phase-card ul li {
+            font-size: 13px; color: #1E293B; padding: 3px 0;
+            padding-left: 14px; position: relative;
+        }
+        .phase-card ul li::before {
+            content: ''; position: absolute; left: 0; top: 10px;
+            width: 6px; height: 6px; background: #2563EB; border-radius: 1px;
+        }
+
+        /* Separator */
+        .divider {
+            height: 1px; background: #E2E8F0; margin: 32px 0;
+        }
+
+        .footer {
+            background: #1E3A5F; color: rgba(255,255,255,0.7);
+            text-align: center; padding: 32px 24px; margin-top: 48px;
+        }
+        .footer-brand { font-size: 15px; font-weight: 600; color: #FFFFFF; }
+        .footer-tagline { font-size: 13px; color: #F97316; font-weight: 500; margin-top: 2px; }
+
+        @media (max-width: 640px) {
+            .page-header { padding: 36px 20px; }
+            .page-header h1 { font-size: 24px; }
+            .phase-grid { grid-template-columns: 1fr; }
+            .ad-card-header { flex-wrap: wrap; }
+            .ad-card-angle { margin-left: 0; margin-top: 4px; }
+            .metrics-table { font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-header">
+    <div class="container">
+        <a href="index.html" class="back-link" style="color: rgba(255,255,255,0.6);">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12L6 8l4-4"/></svg>
+            Back to Preview Hub
+        </a>
+        <div class="page-badge">Growth</div>
+        <h1>Ad Strategy</h1>
+        <p>Platform-specific ad variations for Google, Meta, and LinkedIn.</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- GOOGLE ADS -->
+    <div class="section">
+        <div class="section-label">Search Ads</div>
+        <h2>Google Ads (3 Variations)</h2>
+        <p style="margin-bottom: 20px;">Responsive search ads targeting commercial and informational intent keywords. Each variation tests a different psychological angle.</p>
+
+        <div class="ad-card">
+            <div class="ad-card-header">
+                <div class="ad-card-num">1</div>
+                <div class="ad-card-title">The Accountability Gap</div>
+                <span class="ad-card-angle angle-fear">Accountability</span>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline 1 <span class="char-count">(30 chars max)</span></div>
+                <div class="ad-field-value">Is Your Marketing Working?</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline 2</div>
+                <div class="ad-field-value">Free 2-Minute Audit</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline 3</div>
+                <div class="ad-field-value">Get Your Visibility Score</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Description 1 <span class="char-count">(90 chars max)</span></div>
+                <div class="ad-field-value">You track your steps and calories. But not your marketing spend? Take the free audit now.</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Description 2</div>
+                <div class="ad-field-value">78% of businesses lose customers from tracking gaps. See your score and get 3 action tips.</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Target Keywords</div>
+                <div class="tag-list">
+                    <span class="tag-item">marketing visibility</span>
+                    <span class="tag-item">marketing analytics</span>
+                    <span class="tag-item">marketing ROI calculator</span>
+                    <span class="tag-item">is my marketing working</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-card">
+            <div class="ad-card-header">
+                <div class="ad-card-num">2</div>
+                <div class="ad-card-title">The Invisible Revenue</div>
+                <span class="ad-card-angle angle-curiosity">Hidden Revenue</span>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline 1</div>
+                <div class="ad-field-value">$127K Hidden in Your Business</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline 2</div>
+                <div class="ad-field-value">Marketing Visibility Audit</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline 3</div>
+                <div class="ad-field-value">Find Your Revenue Leaks</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Description 1</div>
+                <div class="ad-field-value">Average businesses lose $127K/year from missed follow-ups. Find yours in this free audit.</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Description 2</div>
+                <div class="ad-field-value">Get a radar chart of your marketing gaps, benchmarks vs 500+ businesses, and 3 action tips.</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Target Keywords</div>
+                <div class="tag-list">
+                    <span class="tag-item">marketing ROI</span>
+                    <span class="tag-item">cost per lead</span>
+                    <span class="tag-item">marketing attribution</span>
+                    <span class="tag-item">marketing measurement</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-card">
+            <div class="ad-card-header">
+                <div class="ad-card-num">3</div>
+                <div class="ad-card-title">The Competitor Advantage</div>
+                <span class="ad-card-angle angle-competitive">Competitive Pressure</span>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline 1</div>
+                <div class="ad-field-value">Your Competitors Track This</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline 2</div>
+                <div class="ad-field-value">Do You? Take the Free Audit</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline 3</div>
+                <div class="ad-field-value">Score vs 500+ Businesses</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Description 1</div>
+                <div class="ad-field-value">Companies with proper tracking generate 18% more revenue. See where you stand in 2 minutes.</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Description 2</div>
+                <div class="ad-field-value">Free marketing visibility scorecard. Radar chart, industry benchmarks, and a personalized plan.</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Target Keywords</div>
+                <div class="tag-list">
+                    <span class="tag-item">marketing kpi dashboard</span>
+                    <span class="tag-item">marketing automation small business</span>
+                    <span class="tag-item">lead tracking software</span>
+                    <span class="tag-item">marketing dashboard</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- META ADS -->
+    <div class="section">
+        <div class="section-label">Social Ads</div>
+        <h2>Meta Ads -- Facebook + Instagram (3 Hooks)</h2>
+        <p style="margin-bottom: 20px;">Three ad variations targeting different temperature levels. Each uses a unique psychological hook to capture attention in-feed.</p>
+
+        <div class="ad-card">
+            <div class="ad-card-header">
+                <div class="ad-card-num">1</div>
+                <div class="ad-card-title">Hot Hook: Fear of Falling Behind</div>
+                <span class="ad-card-angle angle-fear">Fear</span>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Primary Text</div>
+                <div class="ad-field-value">Your competitors know exactly which marketing dollar makes them money.<br><br>You're still guessing.<br><br>78% of businesses lose potential customers because they can't track what's working. The average business? $127K/year lost to missed follow-ups alone.<br><br>Take this free 2-minute marketing visibility audit. You'll get your score, a radar chart mapping your gaps, and 3 tips you can use today.<br><br>500+ businesses have already taken it. The average score is 42/100. Where do you land?</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline</div>
+                <div class="ad-field-value accent-border">Is Your Marketing Actually Working?</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">CTA Button</div>
+                <div class="ad-field-value">Take the Free Audit</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Targeting</div>
+                <div class="tag-list">
+                    <span class="tag-item">Business owners</span>
+                    <span class="tag-item">Entrepreneurs</span>
+                    <span class="tag-item">Marketing managers</span>
+                    <span class="tag-item">Interest: HubSpot, Mailchimp, Salesforce</span>
+                    <span class="tag-item">Age: 28-55</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-card">
+            <div class="ad-card-header">
+                <div class="ad-card-num">2</div>
+                <div class="ad-card-title">Warm Hook: Curiosity + Data</div>
+                <span class="ad-card-angle angle-curiosity">Curiosity</span>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Primary Text</div>
+                <div class="ad-field-value">We audited 500+ businesses on their marketing visibility.<br><br>The average score? 42 out of 100.<br><br>Most business owners are surprised by how much of their marketing is invisible to them. They're spending money, posting content, running ads -- but they can't tell you which dollar actually made them money.<br><br>This free 2-minute audit gives you:<br>-- A Marketing Visibility Score (0-100)<br>-- A radar chart mapping 5 key dimensions<br>-- Industry benchmarks for comparison<br>-- 3 personalized tips for your situation<br><br>Takes 2 minutes. Zero cost. Real insights.</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline</div>
+                <div class="ad-field-value accent-border">Free Marketing Visibility Scorecard</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">CTA Button</div>
+                <div class="ad-field-value">Get My Score</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Targeting</div>
+                <div class="tag-list">
+                    <span class="tag-item">Small business owners</span>
+                    <span class="tag-item">Consultants</span>
+                    <span class="tag-item">Coaches</span>
+                    <span class="tag-item">Interest: marketing analytics, business growth</span>
+                    <span class="tag-item">Age: 30-50</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-card">
+            <div class="ad-card-header">
+                <div class="ad-card-num">3</div>
+                <div class="ad-card-title">Cold Hook: Value-First Education</div>
+                <span class="ad-card-angle angle-value">Education</span>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Primary Text</div>
+                <div class="ad-field-value">Running your marketing on gut feel is like driving at night with no headlights.<br><br>You might get where you're going. But you're going to miss a lot of turns.<br><br>Most small businesses track their steps, their calories, their sleep -- but not the thousands they spend on marketing every month.<br><br>We built a free 2-minute marketing visibility audit that scores your tracking, benchmarks you against 500+ businesses, and gives you 3 tips you can implement this week.<br><br>No signup required to start. Just 7 quick questions.</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline</div>
+                <div class="ad-field-value accent-border">2-Minute Marketing Visibility Audit</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">CTA Button</div>
+                <div class="ad-field-value">Start the Free Audit</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Targeting</div>
+                <div class="tag-list">
+                    <span class="tag-item">Broad: Small business owners</span>
+                    <span class="tag-item">Lookalike: Website visitors</span>
+                    <span class="tag-item">Interest: Entrepreneur, business marketing</span>
+                    <span class="tag-item">Age: 25-55</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- LINKEDIN ADS -->
+    <div class="section">
+        <div class="section-label">B2B Ads</div>
+        <h2>LinkedIn Ads (2 Variations)</h2>
+        <p style="margin-bottom: 20px;">LinkedIn is the highest-intent B2B platform. These ads lean into authority and operator-to-operator credibility.</p>
+
+        <div class="ad-card">
+            <div class="ad-card-header">
+                <div class="ad-card-num">1</div>
+                <div class="ad-card-title">B2B Authority Play</div>
+                <span class="ad-card-angle angle-authority">Authority</span>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline</div>
+                <div class="ad-field-value">Marketing Visibility Audit: Score Yourself Against 500+ Businesses</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Introductory Text</div>
+                <div class="ad-field-value">We've audited 500+ businesses on their marketing visibility. The average score is 42/100. Most can't trace a closed deal back to the marketing that started it.<br><br>This free 2-minute scorecard measures your tracking across 5 dimensions: lead source tracking, cost attribution, follow-up speed, pipeline visibility, and revenue attribution.<br><br>You'll get a radar chart, industry benchmarks, and 3 tips matched to your specific maturity level.</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">CTA</div>
+                <div class="ad-field-value">Take the Free Audit</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Targeting</div>
+                <div class="tag-list">
+                    <span class="tag-item">Company size: 2-200</span>
+                    <span class="tag-item">Job title: Founder, CEO, Owner, Marketing Director</span>
+                    <span class="tag-item">Industry: Professional Services, Consulting, Coaching</span>
+                    <span class="tag-item">Seniority: Manager+</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-card">
+            <div class="ad-card-header">
+                <div class="ad-card-num">2</div>
+                <div class="ad-card-title">Operator-to-Operator</div>
+                <span class="ad-card-angle angle-competitive">Peer Credibility</span>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Headline</div>
+                <div class="ad-field-value">Is Your Marketing Actually Working? (Honest Answer)</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Introductory Text</div>
+                <div class="ad-field-value">We ran a food truck for 4.5 years. We know what it's like to spend money on marketing and have no idea if it's working.<br><br>That's why we built this free marketing visibility audit. 7 questions. 2 minutes. You get a score (0-100), a radar chart of your strengths and gaps, and 3 tips you can act on today.<br><br>No fluff. No pitch. Just a clear picture of where your marketing stands.<br><br>Built by operators, for operators.</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">CTA</div>
+                <div class="ad-field-value">Get My Score</div>
+            </div>
+            <div class="ad-field">
+                <div class="ad-field-label">Targeting</div>
+                <div class="tag-list">
+                    <span class="tag-item">Company size: 1-50</span>
+                    <span class="tag-item">Job title: Founder, Owner, Solopreneur</span>
+                    <span class="tag-item">Interest: Entrepreneurship, small business marketing</span>
+                    <span class="tag-item">Groups: Entrepreneur groups, Founder communities</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- A/B TESTING -->
+    <div class="section">
+        <div class="section-label">Testing</div>
+        <h2>A/B Testing Roadmap</h2>
+        <p style="margin-bottom: 20px;">Three sequential testing phases. Complete each before advancing. Aim for statistical significance (95% confidence) before making decisions.</p>
+
+        <div class="phase-grid">
+            <div class="phase-card">
+                <div class="phase-num">Phase 1 -- Week 1-2</div>
+                <h4>Hook Testing</h4>
+                <p>Run all 3 Meta ad hooks simultaneously with identical targeting.</p>
+                <ul>
+                    <li>Equal budget split across hooks</li>
+                    <li>Measure: CTR, cost per quiz start</li>
+                    <li>Kill underperformers at day 7</li>
+                    <li>Scale winner with 2x budget</li>
+                </ul>
+            </div>
+            <div class="phase-card">
+                <div class="phase-num">Phase 2 -- Week 3-4</div>
+                <h4>Audience Testing</h4>
+                <p>Take winning hook and test across 3 audience segments.</p>
+                <ul>
+                    <li>Segment A: Interest-based targeting</li>
+                    <li>Segment B: Lookalike (site visitors)</li>
+                    <li>Segment C: Job title targeting</li>
+                    <li>Measure: cost per lead, hot lead %</li>
+                </ul>
+            </div>
+            <div class="phase-card">
+                <div class="phase-num">Phase 3 -- Week 5+</div>
+                <h4>Platform Expansion</h4>
+                <p>Deploy winning hook + audience to LinkedIn and Google.</p>
+                <ul>
+                    <li>Adapt copy for platform norms</li>
+                    <li>LinkedIn: professional tone</li>
+                    <li>Google: keyword-driven headlines</li>
+                    <li>Measure: cross-platform CPA</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- KEY METRICS -->
+    <div class="section">
+        <div class="section-label">Benchmarks</div>
+        <h2>Key Metrics to Track</h2>
+        <p style="margin-bottom: 12px;">Target benchmarks based on quiz funnel industry averages and Brothers Automate conversion expectations.</p>
+
+        <table class="metrics-table">
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Target</th>
+                    <th>Optimization Goal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Cost per Quiz Start</strong></td>
+                    <td>$2-5</td>
+                    <td>Ad hook + targeting efficiency</td>
+                </tr>
+                <tr>
+                    <td><strong>Quiz Completion Rate</strong></td>
+                    <td>60-75%</td>
+                    <td>Question flow + UX quality</td>
+                </tr>
+                <tr>
+                    <td><strong>Email Capture Rate</strong></td>
+                    <td>70-85%</td>
+                    <td>Perceived value of scorecard</td>
+                </tr>
+                <tr>
+                    <td><strong>Cost per Lead</strong></td>
+                    <td>$4-12</td>
+                    <td>Overall funnel efficiency</td>
+                </tr>
+                <tr>
+                    <td><strong>Hot Lead %</strong></td>
+                    <td>10-15%</td>
+                    <td>Traffic quality + targeting</td>
+                </tr>
+                <tr>
+                    <td><strong>Hot Lead to Call %</strong></td>
+                    <td>20-35%</td>
+                    <td>Email sequence + CTA strength</td>
+                </tr>
+                <tr>
+                    <td><strong>Call to Close %</strong></td>
+                    <td>15-25%</td>
+                    <td>Sales process + offer fit</td>
+                </tr>
+                <tr>
+                    <td><strong>Revenue per 1,000 Completions</strong></td>
+                    <td>$35K-52K</td>
+                    <td>Full funnel yield</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<div class="footer">
+    <div class="footer-brand">Brothers Automate</div>
+    <div class="footer-tagline">Simple AI. Smart Results.</div>
+</div>
+
+</body>
+</html>
